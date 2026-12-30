@@ -65,7 +65,7 @@ td.num,th.num{text-align:right}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .muted{color:var(--mut);font-size:13px}
 label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
-input[type=text],input[type=password],input[type=date],select,textarea{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+input[type=text],input[type=password],input[type=date],input[type=email],input[type=search],input[type=url],select,textarea{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
 .login{min-height:100vh;display:flex;flex-wrap:wrap}
 .login .side{flex:1 1 480px;background-color:#5C0C1C;background-image:linear-gradient(90deg,rgba(84,10,26,.95) 0%,rgba(112,18,36,.78) 40%,rgba(40,10,16,.18) 78%,rgba(40,10,16,.05) 100%),linear-gradient(0deg,rgba(50,6,16,.8) 0%,rgba(50,6,16,0) 40%),url(assets/anjung.jpg);background-size:cover;background-position:58% center;color:#fff;padding:clamp(28px,5vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
 .login .form{flex:1 1 420px;display:flex;align-items:center;justify-content:center;padding:clamp(28px,5vw,56px) 20px}
@@ -235,7 +235,7 @@ async function commit(payload, local, msg) {
   finally { busy = false; document.body.classList.remove('busy'); }
 }
 function doLogout(msg) { if (API && TOK) api({ a: 'logout', tok: TOK }).catch(() => {}); me = null; TOK = ''; try { sessionStorage.removeItem('excel-upm-me'); sessionStorage.removeItem('excel-upm-tok'); } catch (er) {} ui.err = msg || ''; ui.view = null;
-  if (API) { S.ev = {}; S.sub = {}; S.rem = {}; EMAILS = {}; } history.replaceState(null, '', location.pathname); boot(); }
+  if (API) { S.ev = {}; S.sub = {}; S.rem = {}; EMAILS = {}; } ui.page = null; ui.users = null; ui.ue = null; ui.unote = null; history.replaceState(null, '', location.pathname); boot(); }
 async function boot() {
   if (!API) return render();
   ui.loading = true; render();
@@ -566,7 +566,7 @@ function vLogin() {
 function vAdmin() {
   const T = totals(); const sent = ORDER.filter(c => subSt(c) !== 'Belum dihantar').length; const pend = ORDER.filter(c => subSt(c) === 'Dihantar');
   const belum = ptjRows().filter(r => r.n && r.d < r.n);
-  return demoBar() + topBar('Dashboard Pelaporan Kerangka EXCEL@UPM', `<span><b>${esc(me.id)}</b><br><span class="pill s-blue" style="margin-top:2px">Super Admin</span></span><a class="btn ghost" href="#ringkasan">Ringkasan Umum</a><button class="btn ghost" id="out">Log keluar</button>`) +
+  return demoBar() + topBar('Dashboard Pelaporan Kerangka EXCEL@UPM', `<span><b>${esc(me.id)}</b><br><span class="pill s-blue" style="margin-top:2px">Super Admin</span></span><button class="btn ghost" data-upage="1">👥 Urus Pengguna</button><a class="btn ghost" href="#ringkasan">Ringkasan Umum</a><button class="btn ghost" id="out">Log keluar</button>`) +
   `<main class="wrap"><div class="row"><div><div class="muted">Program prasiswazah · kitaran ${esc(S.period.label)}</div><h1>Pemantauan Pelaksanaan Kerangka EXCEL@UPM</h1></div></div>
   <section class="card" style="background:#1B1F2A;color:#fff;border:0"><div class="row"><div><b style="font-size:16px">Tempoh pengisian ${esc(S.period.label)}: <span class="pill ${S.period.open ? 's-ok' : 's-bad'}">${S.period.open ? 'DIBUKA' : 'DITUTUP'}</span></b><div style="color:#C9CCD4;font-size:13px;margin-top:4px">Apabila ditutup, Pentadbir PTJ hanya boleh melihat (baca sahaja).</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><label class="f" style="color:#C9CCD4;font-size:12px">Tarikh buka<input type="date" id="pst" value="${esc(S.period.start)}" style="color:#1B1F2A;background:#fff"></label><label class="f" style="color:#C9CCD4;font-size:12px">Tarikh tutup<input type="date" id="pen" value="${esc(S.period.end)}" style="color:#1B1F2A;background:#fff"></label><button class="btn" id="tog">${S.period.open ? 'Tutup tempoh' : 'Buka tempoh'}</button></div></div></section>
@@ -630,17 +630,79 @@ function vPublic() {
 
 /* ===== RENDER & EVENTS ===== */
 const app = document.getElementById('app');
+/* ---------- Pengurusan Pengguna (Super Admin) ---------- */
+const stCls = s => /^aktif$/i.test(s) ? 's-ok' : /digantung|tidak aktif/i.test(s) ? 's-bad' : 's-grey';
+const genPw = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789', b = new Uint32Array(10); crypto.getRandomValues(b); return Array.from(b, x => a[x % a.length]).join('') + '@' + (new Date().getFullYear() + 1); };
+async function uCall(body) {
+  if (busy) return null; busy = true; document.body.classList.add('busy');
+  try { const r = await api(Object.assign({ tok: TOK }, body)); if (!r.ok && r.err === 'SESSION') { doLogout('Sesi tamat. Sila log masuk semula.'); return null; } return r; }
+  catch (e) { toast('Tidak dapat menghubungi pangkalan data. Semak sambungan internet dan cuba lagi.'); return null; }
+  finally { busy = false; document.body.classList.remove('busy'); }
+}
+async function loadUsers() { ui.uerr = ''; ui.uload = true; render(); const r = await uCall({ a: 'users' }); ui.uload = false; if (r) { if (r.ok) ui.users = r.users; else ui.uerr = r.err; } render(); }
+function uForm() {
+  const e = ui.ue; if (!e) return ''; const U = ui.users, f = e.f, sup = e.tab === 'super', isNew = !e.row;
+  const opt = (arr, v) => arr.map(x => { const val = typeof x === 'string' ? x : x.kod; const t = typeof x === 'string' ? x : x.nama; return `<option value="${esc(val)}"${val === v ? ' selected' : ''}>${esc(t)}</option>`; }).join('');
+  const inp = (k, l, ty, ph, req) => `<label class="f">${l}${req ? ' <span style="color:var(--red2)">*</span>' : ''}<input name="${k}" type="${ty || 'text'}" value="${esc(f[k] || '')}" placeholder="${esc(ph || '')}"${req ? ' required' : ''} autocomplete="off"></label>`;
+  return `<section class="card" id="ucard" style="border:2px solid var(--red2);display:grid;gap:14px"><div class="row"><h2 style="margin:0">${isNew ? 'Tambah' : 'Kemaskini'} ${sup ? 'Super Admin' : 'Pentadbir PTJ'}</h2><button class="btn" data-ucancel="1">Batal</button></div>
+  <form id="uform" style="display:grid;gap:12px"><div class="grid">
+  ${sup ? '' : `<label class="f">PTJ <span style="color:var(--red2)">*</span><select name="kod"${isNew ? '' : ' disabled'}>${opt(U.opts.ptj, f.kod)}</select></label><label class="f">Peranan <span style="color:var(--red2)">*</span><select name="peranan">${opt(U.opts.peranan, f.peranan)}</select></label>`}
+  ${inp('nama', 'Nama penuh')}${inp('email', 'E-mel UPM (ID log masuk)', 'email', 'nama@upm.edu.my', sup)}${inp('jawatan', 'Jawatan')}
+  ${sup ? inp('unit', 'Seksyen / Unit', 'text', 'Seksyen PPP, CADe-Lead') : inp('tel', 'No. telefon')}
+  <label class="f">Status akaun<select name="status">${opt(U.opts.status, f.status || 'Belum Diaktifkan')}</select></label>
+  <label class="f">Catatan${'<input name="catatan" value="' + esc(f.catatan || '') + '" autocomplete="off">'}</label></div>
+  <div class="card" style="background:var(--bg);display:grid;gap:8px"><label class="f">Kata laluan dashboard ${isNew ? '<span style="color:var(--red2)">*</span>' : ''}<input name="pw" id="upw" type="text" autocomplete="new-password" spellcheck="false" placeholder="${isNew ? 'Sekurang-kurangnya 8 aksara' : 'Biarkan kosong untuk kekalkan kata laluan semasa'}" value="${esc(f.pw || '')}"></label>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-ugen="1">Jana kata laluan</button>${!isNew && e.hasPw ? `<button type="button" class="btn" data-upw="1">Papar kata laluan semasa</button>` : ''}${e.cur ? `<code style="align-self:center;font-size:14px;padding:6px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)">${esc(e.cur)}</code>` : ''}</div>
+  <div class="muted" style="font-size:13px">Kata laluan ini ditetapkan oleh CADe-Lead untuk dashboard sahaja. <b>Jangan</b> gunakan kata laluan e-mel UPM pengguna.</div></div>
+  ${e.err ? `<div class="err" role="alert">${esc(e.err)}</div>` : ''}
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" type="submit">Simpan</button><button class="btn" type="button" data-ucancel="1">Batal</button></div></form></section>`;
+}
+function vUsers() {
+  const back = `<button class="btn ghost" data-uback="1">← Kembali ke Dashboard</button><button class="btn ghost" id="out">Log keluar</button>`;
+  const head = demoBar() + topBar('Pengurusan Pengguna — Super Admin', back);
+  if (!API) return head + `<main class="wrap"><h1>Pengurusan Pengguna</h1><section class="card"><p>Fungsi ini memerlukan sambungan pangkalan data Google Sheet (config.js). Ia hanya berfungsi pada dashboard di GitHub Pages yang telah disambungkan.</p></section></main>`;
+  if (ui.uload && !ui.users) return head + `<main class="wrap"><h1>Pengurusan Pengguna</h1><p class="muted">Memuatkan senarai pengguna…</p></main>`;
+  if (!ui.users) return head + `<main class="wrap"><h1>Pengurusan Pengguna</h1><section class="card"><div class="err">${esc(ui.uerr || 'Senarai pengguna belum dimuatkan.')}</div><button class="btn pri" data-upage="1" style="margin-top:10px">Cuba lagi</button></section></main>`;
+  const U = ui.users, tab = ui.utab || 'ptj', live = x => x.email && !/digantung|tidak aktif/i.test(x.status);
+  const ptjHas = new Set(U.ptj.filter(live).map(x => x.kod));
+  const q = (ui.uq || '').toLowerCase(), fk = ui.ukod || '';
+  const nt = ui.unote ? `<section class="card" style="border-color:var(--ok, #008a17);display:grid;gap:8px"><b>✓ Akaun ${esc(ui.unote.email)} disimpan.</b><span class="muted">Maklumkan butiran log masuk kepada pengguna melalui e-mel rasmi.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn pri" href="${esc(ui.unote.mail)}">✉️ Buka draf e-mel makluman akaun</a><button class="btn" data-unoteclose="1">Tutup</button></div></section>` : '';
+  const act = (t, x) => `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-uedit="${t}:${x.row}" style="padding:6px 10px">Edit</button>${t === 'super' ? (x.email === me.id ? '' : (ui.udel === t + ':' + x.row ? `<button class="btn pri" data-udelok="${t}:${x.row}" style="padding:6px 10px">Sahkan padam</button><button class="btn" data-ucancel="1" style="padding:6px 10px">Batal</button>` : `<button class="btn" data-udel="${t}:${x.row}" style="padding:6px 10px">Padam</button>`)) : (x.email ? (ui.udel === t + ':' + x.row ? `<button class="btn pri" data-udelok="${t}:${x.row}" style="padding:6px 10px">Sahkan kosongkan</button><button class="btn" data-ucancel="1" style="padding:6px 10px">Batal</button>` : `<button class="btn" data-udel="${t}:${x.row}" style="padding:6px 10px">Kosongkan</button>`) : '')}</div>`;
+  const supT = `<div class="row"><h2 style="margin:0">Super Admin (${U.super.length})</h2><button class="btn pri" data-unew="super">+ Tambah Super Admin</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Bil.</th><th>Nama</th><th>E-mel (ID)</th><th>Jawatan</th><th>Status</th><th>Didaftarkan</th><th></th></tr></thead><tbody>${U.super.map((x, i) => `<tr><td data-l="Bil." class="muted">${i + 1}.</td><td data-l="Nama"><b>${esc(x.nama || '–')}</b>${x.email === me.id ? ' <span class="pill s-blue">Anda</span>' : ''}</td><td data-l="E-mel">${esc(x.email)}</td><td data-l="Jawatan">${esc(x.jawatan || '–')}</td><td data-l="Status"><span class="pill ${stCls(x.status)}">${esc(x.status || '–')}</span></td><td data-l="Didaftarkan" class="muted">${esc(x.tarikh || '–')}</td><td>${act('super', x)}</td></tr>`).join('')}</tbody></table></div>`;
+  const rows = U.ptj.filter(x => (!fk || x.kod === fk) && (!q || [x.kod, x.nama, x.email, x.peranan, x.jawatan].join(' ').toLowerCase().includes(q)));
+  const ptjT = `<div class="row"><h2 style="margin:0">Pentadbir PTJ</h2><button class="btn pri" data-unew="ptj">+ Tambah pentadbir</button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="f" style="flex:1 1 220px">PTJ<select id="ukod"><option value="">Semua PTJ</option>${U.opts.ptj.map(p => `<option value="${esc(p.kod)}"${p.kod === fk ? ' selected' : ''}>${esc(p.nama)}</option>`).join('')}</select></label><label class="f" style="flex:2 1 260px">Cari<input id="uq" type="search" value="${esc(ui.uq || '')}" placeholder="Nama, e-mel atau peranan"></label></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>PTJ</th><th>Peranan</th><th>Nama</th><th>E-mel (ID)</th><th>No. telefon</th><th>Status</th><th></th></tr></thead><tbody>${rows.map(x => `<tr><td data-l="PTJ"><b>${esc(x.kod)}</b></td><td data-l="Peranan">${esc(x.peranan)}</td><td data-l="Nama">${esc(x.nama || '–')}</td><td data-l="E-mel">${x.email ? esc(x.email) : '<span class="muted">Belum diisi</span>'}</td><td data-l="Telefon">${esc(x.tel || '–')}</td><td data-l="Status"><span class="pill ${stCls(x.status)}">${esc(x.status || '–')}</span></td><td>${act('ptj', x)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">Tiada rekod sepadan.</td></tr>'}</tbody></table></div>`;
+  return head + `<main class="wrap"><div><div class="muted">Sumber: Google Sheet penetapan pengguna (dikemas kini terus)</div><h1>Pengurusan Pengguna</h1></div>
+  <section class="grid">${kpi('Super Admin aktif', U.super.filter(live).length + ' / ' + U.super.length, 'akaun boleh log masuk')}${kpi('Pentadbir PTJ didaftarkan', U.ptj.filter(x => x.email).length + ' / ' + U.ptj.length, 'slot berisi e-mel')}${kpi('PTJ dengan pentadbir', ptjHas.size + ' / ' + U.opts.ptj.length, (U.opts.ptj.length - ptjHas.size) + ' PTJ belum ada pentadbir aktif', Math.round(ptjHas.size / Math.max(1, U.opts.ptj.length) * 100))}${kpi('Digantung / tidak aktif', U.super.concat(U.ptj).filter(x => x.email && /digantung|tidak aktif/i.test(x.status)).length, 'akaun disekat')}</section>
+  ${nt}${uForm()}
+  <div style="display:flex;gap:8px;flex-wrap:wrap" role="tablist"><button class="btn${tab === 'ptj' ? ' pri' : ''}" data-utab="ptj" role="tab" aria-selected="${tab === 'ptj'}">Pentadbir PTJ</button><button class="btn${tab === 'super' ? ' pri' : ''}" data-utab="super" role="tab" aria-selected="${tab === 'super'}">Super Admin</button></div>
+  <section class="card" style="display:grid;gap:12px">${tab === 'super' ? supT : ptjT}</section>
+  <p class="muted" style="font-size:13px">Setiap perubahan direkodkan dalam Log Aktiviti. Perubahan berkuat kuasa untuk log masuk dalam masa ±1 minit. Kata laluan tidak dipaparkan kecuali diminta, dan setiap paparan direkodkan.</p></main>`;
+}
+
 function render() {
   const pub = location.hash === '#ringkasan';
   if (ui.loading) app.innerHTML = `<div style="min-height:70vh;display:grid;place-items:center"><div class="muted" style="font-size:16px">Memuatkan data dashboard…</div></div>`;
   else if (pub) app.innerHTML = vPublic();
   else if (!me) app.innerHTML = vLogin();
-  else if (me.role === 'super') app.innerHTML = ui.view ? vPTJ(ui.view, true) : vAdmin();
+  else if (me.role === 'super') app.innerHTML = ui.page === 'users' ? vUsers() : ui.view ? vPTJ(ui.view, true) : vAdmin();
   else app.innerHTML = vPTJ(me.ptj, false);
   app.className = ui.pres ? 'pres' : '';
 }
 window.addEventListener('hashchange', () => { resetF(); render(); window.scrollTo(0, 0); });
 app.addEventListener('submit', async e => {
+  if (e.target.id === 'uform') { e.preventDefault(); const fd = new FormData(e.target); const f = {}; fd.forEach((v, k) => { f[k] = String(v); });
+    if (ui.ue.tab === 'ptj' && !f.kod) f.kod = ui.ue.f.kod;
+    Object.assign(ui.ue.f, f); const tab = ui.ue.tab, isNew = !ui.ue.row;
+    const r = await uCall({ a: 'userSave', tab, row: ui.ue.row, f }); if (!r) return;
+    if (!r.ok) { ui.ue.err = r.err; render(); document.getElementById('ucard').scrollIntoView({ block: 'start' }); return; }
+    ui.users = r.users; applyState(r.state); ui.ue = null; ui.udel = null;
+    if (f.email && f.pw) { const url = location.origin + location.pathname; const who = tab === 'super' ? 'Super Admin' : 'Pentadbir ' + f.kod + ' (' + (f.peranan || '') + ')';
+      const body = ['Assalamualaikum dan salam sejahtera,', '', (f.nama ? f.nama + ',' : ''), '', 'Akaun anda bagi Dashboard EXCEL@UPM telah ' + (isNew ? 'didaftarkan' : 'dikemas kini') + ' sebagai ' + who + '.', '', 'Pautan dashboard: ' + url, 'ID pengguna: ' + f.email, 'Kata laluan dashboard: ' + f.pw, '', 'Kata laluan ini ditetapkan oleh CADe-Lead untuk dashboard sahaja. JANGAN gunakan kata laluan e-mel UPM anda di dashboard ini.', '', 'Sekian, terima kasih.', '', 'Seksyen Pembangunan Pengajaran dan Pembelajaran (PPP)', 'CADe-Lead, Universiti Putra Malaysia'].join('\n');
+      ui.unote = { email: f.email, mail: 'mailto:' + f.email + '?subject=' + encodeURIComponent('Akaun Dashboard EXCEL@UPM') + '&body=' + encodeURIComponent(body) }; } else ui.unote = null;
+    toast(isNew ? 'Pengguna ditambah' : 'Maklumat pengguna dikemas kini'); render(); window.scrollTo(0, 0); return; }
   if (e.target.id !== 'lf') return; e.preventDefault();
   const id = document.getElementById('uid').value.trim().toLowerCase(); const pw = document.getElementById('pw').value;
   let h = ''; try { h = await sha(id + '|' + pw); } catch (er) { ui.err = 'Pelayar ini tidak menyokong log masuk selamat. Sila guna pelayar lain.'; return render(); }
@@ -682,6 +744,17 @@ app.addEventListener('click', e => {
   if (t.dataset.goto) { const el = app.querySelector('[data-k="' + t.dataset.goto + '"]'); if (el) { const d = el.querySelector('details'); if (d) d.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
   if (t.id === 'out') { doLogout(); return; }
   if (t.id === 'home') { history.replaceState(null, '', location.pathname); return render(); }
+  if (t.dataset.upage) { ui.page = 'users'; ui.view = null; ui.ue = null; ui.udel = null; ui.unote = null; window.scrollTo(0, 0); loadUsers(); return; }
+  if (t.dataset.uback) { ui.page = null; ui.ue = null; ui.unote = null; window.scrollTo(0, 0); return render(); }
+  if (t.dataset.utab) { ui.utab = t.dataset.utab; ui.udel = null; return render(); }
+  if (t.dataset.unoteclose) { ui.unote = null; return render(); }
+  if (t.dataset.ucancel) { ui.ue = null; ui.udel = null; return render(); }
+  if (t.dataset.unew) { const tb = t.dataset.unew; ui.utab = tb; ui.unote = null; ui.ue = { tab: tb, row: null, f: tb === 'ptj' ? { kod: ui.ukod || ui.users.opts.ptj[0].kod, peranan: ui.users.opts.peranan[0], status: 'Belum Diaktifkan' } : { unit: 'Seksyen PPP, CADe-Lead', status: 'Belum Diaktifkan' } }; render(); document.getElementById('ucard').scrollIntoView({ block: 'start' }); return; }
+  if (t.dataset.uedit) { const [tb, rw] = t.dataset.uedit.split(':'); const x = ui.users[tb].find(y => y.row === +rw); if (!x) return; ui.unote = null; ui.ue = { tab: tb, row: x.row, hasPw: x.hasPw, f: { kod: x.kod, peranan: x.peranan, nama: x.nama, email: x.email, jawatan: x.jawatan, unit: x.unit, tel: x.tel, status: x.status, catatan: x.catatan } }; render(); document.getElementById('ucard').scrollIntoView({ block: 'start' }); return; }
+  if (t.dataset.ugen) { const el = document.getElementById('upw'); el.value = genPw(); el.focus(); return; }
+  if (t.dataset.upw) { const e2 = ui.ue; uCall({ a: 'userpw', tab: e2.tab, row: e2.row }).then(r => { if (!r) return; if (!r.ok) { toast(r.err); return; } const fm = document.getElementById('uform'); if (fm) new FormData(fm).forEach((v, k) => { if (k !== 'pw') e2.f[k] = String(v); }); e2.cur = r.pw || '(kosong)'; render(); }); return; }
+  if (t.dataset.udel) { ui.udel = t.dataset.udel; return render(); }
+  if (t.dataset.udelok) { const [tb, rw] = t.dataset.udelok.split(':'); uCall({ a: 'userDel', tab: tb, row: +rw }).then(r => { if (!r) return; if (!r.ok) { toast(r.err); ui.udel = null; return render(); } ui.users = r.users; applyState(r.state); ui.udel = null; toast(tb === 'super' ? 'Super Admin dipadam' : 'Slot pentadbir dikosongkan'); render(); }); return; }
   if (t.id === 'back') { ui.view = null; resetF(); return render(); }
   if (t.id === 'tog') { const open = !S.period.open, start = document.getElementById('pst').value, end = document.getElementById('pen').value;
     commit({ a: 'period', open, start, end }, () => { S.period.open = open; S.period.start = start; S.period.end = end; }, open ? 'Tempoh pengisian dibuka' : 'Tempoh pengisian ditutup'); return; }
@@ -700,6 +773,8 @@ app.addEventListener('click', e => {
     commit({ a: 'save', key: k, prog: pr ? pr[1] : '', link: u, tahap, note }, () => { const ev = S.ev[k] || {}; if (tahap != null) ev.tahap = tahap; if (note != null) ev.note = note; if (u) { ev.links = (ev.links || []).concat([{ u, t: now }]); if (ev.v && ev.v.s === 'fix') delete ev.v; } S.ev[k] = ev; }, u ? 'Pautan bukti disimpan' : 'Maklumat disimpan');
   }
 });
+app.addEventListener('change', e => { if (e.target.id === 'ukod') { ui.ukod = e.target.value; ui.udel = null; render(); } });
+app.addEventListener('input', e => { if (e.target.id === 'uq') { ui.uq = e.target.value; const pos = e.target.selectionStart; render(); const el = document.getElementById('uq'); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) {} } } });
 app.addEventListener('keydown', e => { const m = e.target.closest('[data-f][role=button]'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); m.click(); } });
 const tip = document.getElementById('tip');
 function showTip(el, x, y) { const [v, l] = (el.dataset.tip || '').split('|'); tip.textContent = ''; const b = document.createElement('b'); b.textContent = v; tip.appendChild(b); if (l) { tip.appendChild(document.createElement('br')); tip.appendChild(document.createTextNode(l)); } tip.hidden = false;
