@@ -8,10 +8,10 @@
 <link rel="apple-touch-icon" href="assets/upm.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="EXCEL@UPM">
+<meta name="apple-mobile-web-app-title" content="Dashboard EXCEL@UPM">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
-<title>Dashboard EXCEL@UPM — Percubaan</title>
+<title>Dashboard EXCEL@UPM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -251,6 +251,7 @@ const resetF = () => { ui.f = { cat: null, ptj: null, st: null, lvl: null, tahap
 
 const done = p => { const e = S.ev[p.key] || {}; return p[2] !== 'SEMAKAN' && (p[4] === 1 || (e.files || []).length > 0 || (e.links || []).length > 0 || S.dk.has(p.key)); };
 const vSt = p => (S.ev[p.key] || {}).v || null; /* {s:'ok'|'fix', by, t, note} */
+const folderBtn = (c, small) => DRIVE[c] ? `<a class="btn${small ? '' : ' pri'}" href="${esc(DRIVE[c])}" target="_blank" rel="noopener noreferrer"${small ? ' style="padding:6px 10px;font-size:13px;white-space:nowrap"' : ''}>📁 ${small ? 'Folder' : 'Buka folder Google Drive ' + esc(c)} ↗</a>` : (small ? '<span class="muted">–</span>' : '');
 const isDrive = u => /^https:\/\/(drive|docs)\.google\.com\//i.test(u || '');
 const ptjEmails = c => API ? (EMAILS[c] || []) : ACC.filter(a => a.role === 'ptj' && a.ptj === c && !/digantung|tidak aktif/i.test(a.st || '')).map(a => a.id);
 function remindPTJ(c) {
@@ -298,9 +299,9 @@ function distHTML(cat, T) {
     return `${groups.length > 1 ? `<div class="muted" style="font-weight:800;margin-top:8px">SPEKTRUM ${f}</div>` : ''}` + names.map((nm, i) => `<div class="lv"><span style="${vals[i] ? 'font-weight:700' : 'color:var(--mut)'}">${nm}</span><div class="bar"><i style="width:${vals[i] / mx * 100}%"></i></div><b style="text-align:right">${vals[i]}</b></div>`).join(''); }).join('');
 }
 function ptjTable(withAction) {
-  return `<div class="scroll"><table><thead><tr><th>Bil.</th><th>PTJ</th>${['REAL','IDEAL','CARE','POISE','R+C','R+I'].map(h => `<th class="num">${h}</th>`).join('')}<th class="num">Jumlah</th><th>Bukti dimuat naik</th>${withAction ? '<th>Laporan</th><th></th>' : '<th>Catatan</th>'}</tr></thead><tbody>` +
+  return `<div class="scroll"><table><thead><tr><th>Bil.</th><th>PTJ</th>${['REAL','IDEAL','CARE','POISE','R+C','R+I'].map(h => `<th class="num">${h}</th>`).join('')}<th class="num">Jumlah</th><th>Bukti dimuat naik</th>${withAction ? '<th>Laporan</th><th>Folder bukti</th><th></th>' : '<th>Catatan</th>'}</tr></thead><tbody>` +
     ptjRows().map(r => `<tr><td class="muted">${r.bil}.</td><td style="font-weight:700;min-width:240px">${esc(lbl(r.c))}</td>${r.cnt.map(v => `<td class="num" style="${v ? 'font-weight:800' : 'color:var(--mut)'}">${v || '–'}</td>`).join('')}<td class="num"><b>${r.n}</b></td><td style="min-width:140px"><b>${r.d} / ${r.n}</b> <span class="muted">${r.n ? r.pct + '%' : ''}</span><div class="bar"><i style="width:${r.pct}%"></i></div></td>` +
-    (withAction ? `<td><span class="pill ${subCls(subSt(r.c))}">${subSt(r.c)}</span></td><td>${r.n ? `<button class="btn" data-open="${r.c}">Lihat</button>` : `<span class="muted">${esc(r.lain)}</span>`}</td>` : `<td class="muted">${esc(r.lain)}</td>`) + `</tr>`).join('') + `</tbody></table></div>`;
+    (withAction ? `<td><span class="pill ${subCls(subSt(r.c))}">${subSt(r.c)}</span></td><td>${folderBtn(r.c, true)}</td><td>${r.n ? `<button class="btn" data-open="${r.c}">Lihat</button>` : `<span class="muted">${esc(r.lain)}</span>`}</td>` : `<td class="muted">${esc(r.lain)}</td>`) + `</tr>`).join('') + `</tbody></table></div>`;
 }
 
 /* ===== ANALISIS & VISUALISASI (drill-down silang) ===== */
@@ -607,7 +608,7 @@ function vPTJ(c, asAdmin) {
     ? topBar('Semakan PTJ — Super Admin', `<button class="btn ghost" id="back">← Kembali ke Dashboard</button><button class="btn ghost" id="out">Log keluar</button>`)
     : topBar('Pelaporan Kerangka EXCEL@UPM', `<span class="pill s-blue">Akses terhad: ${esc(c)} sahaja</span><span><b>${esc(me.id)}</b><br><span style="color:#F3D6DB;font-size:12px">${esc(me.pr || '')}</span></span><a class="btn ghost" href="#ringkasan">Ringkasan Umum</a><button class="btn ghost" id="out">Log keluar</button>`);
   const notice = asAdmin ? '' : !S.period.open ? `<div class="card s-grey"><b>Tempoh pengisian telah ditutup oleh Super Admin.</b> Paparan baca sahaja.</div>` : st !== 'Belum dihantar' ? `<div class="card s-blue"><b>Laporan telah dihantar (${esc(st)}).</b> Paparan baca sahaja.</div>` : `<div class="card s-warn"><b>Tempoh pengisian ${esc(S.period.label)} dibuka${S.period.end ? ' sehingga ' + esc(S.period.end) : ''}.</b> Muat naik bukti bagi setiap program, kemudian hantar laporan kepada CADe-Lead.</div>`;
-  return demoBar() + head + `<main class="wrap"><div><div class="muted">${esc(lbl(c))}</div><h1>${asAdmin ? 'Butiran pelaporan PTJ' : 'Pelaporan Pelaksanaan Kerangka EXCEL@UPM'}</h1></div>${notice}
+  return demoBar() + head + `<main class="wrap"><div class="row" style="align-items:flex-end"><div><div class="muted">${esc(lbl(c))}</div><h1>${asAdmin ? 'Butiran pelaporan PTJ' : 'Pelaporan Pelaksanaan Kerangka EXCEL@UPM'}</h1></div><div class="noPres">${folderBtn(c)}</div></div>${notice}
   <section class="grid">${kpi('Program dengan Kerangka EXCEL', a.length, P.filter(p => p[0] === c && p[2] === 'SEMAKAN').length + ' dalam proses semakan')}${kpi('Bukti telah dimuat naik', d + ' / ' + a.length, (a.length ? Math.round(d / a.length * 100) : 0) + '%', a.length ? Math.round(d / a.length * 100) : 0)}${kpi('Disemak CADe-Lead', a.filter(p => (vSt(p) || {}).s === 'ok').length + ' / ' + d, a.filter(p => (vSt(p) || {}).s === 'fix').length + ' perlu pembetulan · ' + (a.length - d) + ' belum dimuat naik')}<div class="card k"><div class="l">Status laporan</div><div style="margin:10px 0"><span class="pill ${subCls(st)}" style="font-size:14px">${esc(st)}</span></div><div class="n">${(S.sub[c] || {}).t ? esc(S.sub[c].t) : ''}</div></div></section>
   ${exportPanel('ptj', c)}
   ${analytics(P.filter(p => p[0] === c), asAdmin ? 'super' : 'ptj', 'Ringkasan Pelaksanaan Kerangka EXCEL@UPM — ' + lbl(c), true)}
