@@ -24,6 +24,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#141215;--card:#1F1B20;--ink:#F2EFEA;--mut:#A9A6AE;--line:#37313A;--soft:#2A252C;--red2:#E0566E;--ok:#6FD39C;--okb:#173A28;--bad:#F09A9A;--badb:#46201F;--warn:#F2C46B;--warnb:#3F3016;--blue:#8DB8EC;--blueb:#1C2E45;--k1:#338ced;--k2:#e76624;--k3:#00a888;--k4:#d28e05;--k5:#e24d8b;--k6:#0aac23;--g1:#E0566E;--g2:#9AA8B6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141215;--card:#1F1B20;--ink:#F2EFEA;--mut:#A9A6AE;--line:#37313A;--soft:#2A252C;--red2:#E0566E;--ok:#6FD39C;--okb:#173A28;--bad:#F09A9A;--badb:#46201F;--warn:#F2C46B;--warnb:#3F3016;--blue:#8DB8EC;--blueb:#1C2E45;--k1:#338ced;--k2:#e76624;--k3:#00a888;--k4:#d28e05;--k5:#e24d8b;--k6:#0aac23;--g1:#E0566E;--g2:#9AA8B6}}
 *{box-sizing:border-box;min-width:0}
+body.busy{cursor:progress}body.busy button{pointer-events:none;opacity:.7}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button,a,.mk,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -141,6 +142,7 @@ table{font-size:13px}
 <div id="app"></div>
 <div id="toast" class="toast" hidden></div>
 <div id="tip" hidden></div>
+<script src="config.js"></script>
 <script>
 {
 /* ===== DATA (Sumber: Data Kerangka EXCEL – Fakulti + Program (UG sahaja), RAW DATA, disemak 27 Dis 2026) ===== */
@@ -194,6 +196,9 @@ PTJ.ASPutra = 'Pusat Asasi Sains Pertanian';
 /* ===== AKAUN (kata laluan disimpan sebagai cincangan SHA-256, bukan teks biasa) ===== */
 const ACC = [{"id": "cadeleadppp@upm.edu.my", "h": "76f61bf68c0bb4c66f0fab8e44b525eba4b461103e54e77f66fefd3d2e5f1cff", "role": "super", "st": "Belum Diaktifkan"}, {"id": "sbahrie@upm.edu.my", "h": "aa3ab0bb399259a959facb72190fbce055fd92010aec88869b9469ef1f71ccd2", "role": "super", "st": "Belum Diaktifkan"}, {"id": "syafiqah.aminuddin@upm.edu.my", "h": "60e9f2e0531457f67fa77d5346a4bff370740c96deb001e78693df1ce3f5da44", "role": "super", "st": "Belum Diaktifkan"}, {"id": "surayamuda@upm.edu.my", "h": "1cefb59b1ebc30aae06338cd68ca73e5d75d6010a2b25c14f701450e059abf32", "role": "super", "st": "Belum Diaktifkan"}, {"id": "nor_yasmin@upm.edu.my", "h": "9fdda31578759d76e18c548a826a4818dae44f54fb1099ddb0b73142bd97e229", "role": "super", "st": "Belum Diaktifkan"}];
 const SYNCED = '27 Disember 2026';
+let DRIVE = {"FP": "https://drive.google.com/drive/folders/1C2c1RVnfiVfY4XFnWn2owMxBWaENIZ0v", "FBSB": "https://drive.google.com/drive/folders/1cjy5Vlvb19kHNCklBEusne_f48sjlGCW", "FSKTM": "https://drive.google.com/drive/folders/1pschmDNuenZ-TJU8XH1iPuz5o3hhDb_q", "FRSB": "https://drive.google.com/drive/folders/1-rAaMln7nC5tvR0IVxtNmbY3UC3JlQpL", "FPP": "https://drive.google.com/drive/folders/1_lRHp4gaOrBPNWtmovAU2eK-QultKVrc", "FK": "https://drive.google.com/drive/folders/1EKLtFIubV1JA3qAv9sNtTAVToNxCmQS7", "FSPH": "https://drive.google.com/drive/folders/1QwQgEfMWu3XKzW67CPBqUf3GYLhqSzXb", "FKPS": "https://drive.google.com/drive/folders/12ohzT0CqIZQwFVckQK9TjxKizvAFo5Ty", "FSTM": "https://drive.google.com/drive/folders/1KFGs7jFWWs1wFK6tILpZXpOullLST6Rr", "FHAS": "https://drive.google.com/drive/folders/15r_AbF9wFfqxpr4Emr67rKvp1LtdMYD9", "FEM": "https://drive.google.com/drive/folders/1RvZ47xilP7Gf0iuIkxwpsH2mxSOpMxWq", "FPSK": "https://drive.google.com/drive/folders/1KF2SMmldURa2n9FE92jIxPnLLduVJIam", "FBMK": "https://drive.google.com/drive/folders/1n6WLJ7oHV7rT3e7dy-pX3vySg2pn8hBZ", "FS": "https://drive.google.com/drive/folders/1yUeKSNO7CUKkVJfgIIsVuZJbsynImv6U", "FPV": "https://drive.google.com/drive/folders/1yM6vkSSmwZsJ66_fHgF3YLAvFUrjmIoQ", "SBE": "https://drive.google.com/drive/folders/1rmTXVnRT8T2_Ex3s_GnyhJqPUoLpGtez", "ASPutra": "https://drive.google.com/drive/folders/1VhSOakL-hvlOT56hg2GPYZeESnO85-8Q"}; /* pautan folder Google Drive bukti mengikut PTJ */
+const API = String(window.EXCEL_UPM_API || '').trim(); /* URL aplikasi web Google Apps Script (config.js) */
+let EMAILS = {}; let TOK = ''; try { TOK = sessionStorage.getItem('excel-upm-tok') || ''; } catch (e) {}
 
 const L = {
   REAL: ['L1 · Research Oriented','L2 · Research Immersion','L3 · Research Apprentice','L4 · Research Intensive','L5 · Research Practitioner','L6 · Research Producer','L7 · Research Mentor'],
@@ -207,19 +212,63 @@ const CCLS = { REAL:'REAL', IDEAL:'IDEAL', CARE:'CARE', POISE:'POISE', 'REAL+CAR
 const lbl = c => PTJ[c].replace(' (UPMS)','') + ' (' + c + (PTJ[c].indexOf('UPMS') > -1 ? ', UPMS' : '') + ')';
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const fams = s => s ? s.split('|').map(x => SP[x]) : [];
-P.forEach((p, i) => { p.key = p[0] + '#' + i; });
+const hk = t => { let h = 5381; for (const ch of t) h = ((h << 5) + h + ch.codePointAt(0)) >>> 0; return h.toString(36); };
+P.forEach(p => { p.key = p[0] + '-' + hk(p[1]); });
 const ORDER = Object.keys(PTJ);
 
 /* ===== STATE (pelayar ini sahaja) ===== */
 const SKEY = 'excel-upm-percubaan-v1';
 let S = { period: { open: true, label: 'Q4 2026 (Okt–Dis)', start: '', end: '' }, ev: {}, sub: {} };
-try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
-const save = () => { try { localStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} };
+S.dk = new Set();
+if (!API) { try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {} }
+const save = () => { if (API) return; try { const o = Object.assign({}, S); delete o.dk; localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} };
+async function api(body) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' }); return r.json(); }
+function applyState(st) { S.period = st.period || S.period; S.ev = st.ev || {}; S.sub = st.sub || {}; S.rem = st.rem || {}; S.dk = new Set(st.dk || []); if (st.drive && Object.keys(st.drive).length) DRIVE = Object.assign({}, DRIVE, st.drive); EMAILS = st.emails || {}; }
+let busy = false;
+async function commit(payload, local, msg) {
+  if (!API) { local(); save(); if (msg) toast(msg); render(); return true; }
+  if (busy) return false; busy = true; document.body.classList.add('busy');
+  try { const r = await api(Object.assign({ tok: TOK }, payload));
+    if (!r.ok) { if (r.err === 'SESSION') { doLogout('Sesi tamat. Sila log masuk semula.'); return false; } toast(r.err || 'Ralat tidak diketahui.'); return false; }
+    applyState(r.state); if (msg) toast(msg); render(); return true;
+  } catch (e) { toast('Tidak dapat menghubungi pangkalan data. Semak sambungan internet dan cuba lagi.'); return false; }
+  finally { busy = false; document.body.classList.remove('busy'); }
+}
+function doLogout(msg) { if (API && TOK) api({ a: 'logout', tok: TOK }).catch(() => {}); me = null; TOK = ''; try { sessionStorage.removeItem('excel-upm-me'); sessionStorage.removeItem('excel-upm-tok'); } catch (er) {} ui.err = msg || ''; ui.view = null;
+  if (API) { S.ev = {}; S.sub = {}; S.rem = {}; EMAILS = {}; } history.replaceState(null, '', location.pathname); boot(); }
+async function boot() {
+  if (!API) return render();
+  ui.loading = true; render();
+  try {
+    if (me && TOK) { const r = await api({ a: 'state', tok: TOK }); if (r.ok) applyState(r.state); else { me = null; TOK = ''; try { sessionStorage.removeItem('excel-upm-me'); sessionStorage.removeItem('excel-upm-tok'); } catch (e) {} if (r.err === 'SESSION') ui.err = 'Sesi tamat. Sila log masuk semula.'; } }
+    if (!me) { const r = await api({ a: 'pub' }); if (r.ok) applyState(r.state); }
+  } catch (e) { ui.err = 'Tidak dapat menghubungi pangkalan data. Semak sambungan internet dan muat semula halaman.'; }
+  ui.loading = false; render();
+}
 let me = null; try { me = JSON.parse(sessionStorage.getItem('excel-upm-me') || 'null'); } catch (e) {}
 let ui = { lim: 10, cat: 'REAL', view: null, err: '', f: { cat: null, ptj: null, st: null, lvl: null, tahap: null }, all: false, pres: false, sum: '' };
 const resetF = () => { ui.f = { cat: null, ptj: null, st: null, lvl: null, tahap: null }; ui.all = false; ui.sum = ''; ui.lim = 10; };
 
-const done = p => p[2] !== 'SEMAKAN' && (p[4] === 1 || ((S.ev[p.key] || {}).files || []).length > 0);
+const done = p => { const e = S.ev[p.key] || {}; return p[2] !== 'SEMAKAN' && (p[4] === 1 || (e.files || []).length > 0 || (e.links || []).length > 0 || S.dk.has(p.key)); };
+const vSt = p => (S.ev[p.key] || {}).v || null; /* {s:'ok'|'fix', by, t, note} */
+const isDrive = u => /^https:\/\/(drive|docs)\.google\.com\//i.test(u || '');
+const ptjEmails = c => API ? (EMAILS[c] || []) : ACC.filter(a => a.role === 'ptj' && a.ptj === c && !/digantung|tidak aktif/i.test(a.st || '')).map(a => a.id);
+function remindPTJ(c) {
+  const em = ptjEmails(c); const bel = active(c).filter(p => !done(p));
+  const fix = active(c).filter(p => (vSt(p) || {}).s === 'fix');
+  const url = location.origin + location.pathname;
+  const lines = ['Assalamualaikum dan salam sejahtera,', '', 'Pentadbir ' + lbl(c) + ',', '',
+    'Ini adalah peringatan daripada Seksyen PPP, CADe-Lead berhubung pelaporan pelaksanaan Kerangka EXCEL@UPM bagi kitaran ' + S.period.label + '.' + (S.period.end ? ' Tarikh tutup pengisian: ' + S.period.end + '.' : ''), ''];
+  if (bel.length) { lines.push('Program yang belum memuat naik bukti (' + bel.length + '):'); bel.slice(0, 25).forEach((p, i) => lines.push((i + 1) + '. ' + p[1])); if (bel.length > 25) lines.push('... dan ' + (bel.length - 25) + ' program lagi'); lines.push(''); }
+  if (fix.length) { lines.push('Bukti yang perlu dibetulkan (' + fix.length + '):'); fix.forEach((p, i) => lines.push((i + 1) + '. ' + p[1] + (vSt(p).note ? ' — ' + vSt(p).note : ''))); lines.push(''); }
+  lines.push('Sila simpan fail bukti dalam folder Google Drive PTJ' + (DRIVE[c] ? ' (' + DRIVE[c] + ')' : '') + ' dan masukkan pautannya dalam dashboard:', url, '', 'Sekian, terima kasih.', '', 'Seksyen Pembangunan Pengajaran dan Pembelajaran (PPP)', 'CADe-Lead, Universiti Putra Malaysia');
+  const subj = 'Peringatan: Pelaporan Kerangka EXCEL@UPM ' + S.period.label + ' — ' + c;
+  const rec = () => commit({ a: 'rem', ptj: c }, () => { S.rem = S.rem || {}; S.rem[c] = new Date().toLocaleDateString('ms-MY'); });
+  if (!em.length) { rec(); const txt = subj + '\n\n' + lines.join('\n'); const no = 'Tiada e-mel pentadbir ' + c + ' didaftarkan dalam Sheet';
+    try { navigator.clipboard.writeText(txt).then(() => toast(no + '. Teks peringatan telah disalin.'), () => toast(no + '.')); } catch (e) { toast(no + '.'); } return; }
+  const a = document.createElement('a'); a.href = 'mailto:' + em.join(',') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n')); document.body.appendChild(a); a.click(); a.remove();
+  rec().then(() => toast('Draf e-mel peringatan dibuka untuk ' + em.length + ' pentadbir ' + c));
+}
 const active = c => P.filter(p => p[0] === c && p[2] !== 'SEMAKAN');
 const subSt = c => (S.sub[c] || {}).status || 'Belum dihantar';
 const subCls = s => s === 'Disahkan' ? 's-ok' : s === 'Dihantar' ? 's-blue' : 's-grey';
@@ -228,7 +277,7 @@ function toast(m) { const t = document.getElementById('toast'); t.textContent = 
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 /* ===== SHARED PIECES ===== */
-const demoBar = () => `<div class="demo"><div class="wrap"><b>Versi percubaan.</b> ID pengguna ialah e-mel UPM sahaja; kata laluan dashboard ditetapkan oleh CADe-Lead, bukan kata laluan e-mel UPM. Muat naik bukti hanya disimpan dalam pelayar ini dan tidak dikongsi dengan pengguna lain. Fail sebenar tidak dimuat naik ke mana-mana pelayan.</div></div>`;
+const demoBar = () => `<div class="demo"><div class="wrap"><b>PERHATIAN:</b> ID pengguna ialah e-mel UPM sahaja; kata laluan dashboard ini ditetapkan oleh CADe-Lead, UPM. <b>JANGAN</b> masukkan kata laluan ID EMEL UPM anda di sini.</div></div>`;
 const topBar = (title, right) => `<header class="top"><div class="wrap"><div class="logos"><img src="assets/jata.png" alt="Jata Negara Malaysia" height="46"><span class="sep"></span><img src="assets/upm.png" alt="Logo Universiti Putra Malaysia" height="42"></div><div class="ttl">${title}<small>Pusat Pembangunan dan Kecemerlangan Kepimpinan Akademik (CADe-Lead) · UPM</small></div><div class="who">${right}</div></div></header>`;
 const kpi = (l, v, n, pct) => `<div class="card k"><div class="l">${l}</div><div class="v">${v}</div>${pct != null ? `<div class="bar" style="margin:6px 0"><i style="width:${pct}%"></i></div>` : ''}<div class="n">${n}</div></div>`;
 const tag = c => `<span class="tag ${CCLS[c]}">${c === 'SEMAKAN' ? 'DALAM SEMAKAN' : c}</span>`;
@@ -330,7 +379,7 @@ function vAction(rs, role) {
   return `<div class="vc" style="padding:18px 0 6px"><div class="row" style="padding:0 20px"><div><h3>Jadual tindakan</h3><div class="sub">${full.length} program · ${ui.all ? 'semua status' : 'bukti belum dimuat naik'}</div></div>
   <div class="fbar"><button class="chip ${ui.all ? '' : 'on'}" data-all="0">Belum sahaja</button><button class="chip ${ui.all ? 'on' : ''}" data-all="1">Semua</button></div></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Bil.</th><th>PTJ</th><th>Program</th><th>Kategori</th><th>Tahap ditetapkan</th><th>Status</th>${pub ? '' : '<th>Catatan</th><th>Tindakan</th>'}</tr></thead><tbody>
-  ${list.map((r, i) => `<tr><td class="muted">${i + 1}.</td><td><b>${esc(r.ptj)}</b></td><td style="min-width:220px">${esc(r.name)}</td><td>${tag(r.cat)}</td><td style="font-size:13px;min-width:170px">${r.tahap.map(esc).join('<br>')}</td><td><span class="pill ${r.st === 'Telah' ? 's-ok' : 's-bad'}">${r.st === 'Telah' ? '✓ ' : '! '}${stName(r.st)}</span></td>${pub ? '' : `<td class="muted" style="min-width:160px">${esc(r.p[5] || '')}</td><td>${r.st === 'Belum' ? (role === 'super' ? ((S.rem || {})[r.ptj] ? `<span class="muted">Diingatkan ${esc(S.rem[r.ptj])}</span>` : `<button class="btn" data-rem="${esc(r.ptj)}">Ingatkan PTJ</button>`) : `<button class="btn" data-goto="${esc(r.p.key)}">Kemaskini</button>`) : ''}</td>`}</tr>`).join('') || `<tr><td colspan="8" class="muted" style="padding:16px 20px">Tiada program dalam tapisan ini.</td></tr>`}</tbody></table></div>${full.length > list.length ? `<div style="padding:12px 20px"><button class="btn" data-more="1" style="width:100%">Papar lagi (${full.length - list.length} lagi)</button></div>` : ''}</div>`;
+  ${list.map((r, i) => `<tr><td class="muted">${i + 1}.</td><td><b>${esc(r.ptj)}</b></td><td style="min-width:220px">${esc(r.name)}</td><td>${tag(r.cat)}</td><td style="font-size:13px;min-width:170px">${r.tahap.map(esc).join('<br>')}</td><td><span class="pill ${r.st === 'Telah' ? 's-ok' : 's-bad'}">${r.st === 'Telah' ? '✓ ' : '! '}${stName(r.st)}</span></td>${pub ? '' : `<td class="muted" style="min-width:160px">${esc(r.p[5] || '')}</td><td>${r.st === 'Belum' ? (role === 'super' ? `<button class="btn" data-rem="${esc(r.ptj)}">${(S.rem || {})[r.ptj] ? 'Ingatkan semula' : 'Ingatkan PTJ'}</button>${(S.rem || {})[r.ptj] ? `<div class="muted" style="font-size:12px;margin-top:4px">Diingatkan ${esc(S.rem[r.ptj])}</div>` : ''}` : `<button class="btn" data-goto="${esc(r.p.key)}">Kemaskini</button>`) : ''}</td>`}</tr>`).join('') || `<tr><td colspan="8" class="muted" style="padding:16px 20px">Tiada program dalam tapisan ini.</td></tr>`}</tbody></table></div>${full.length > list.length ? `<div style="padding:12px 20px"><button class="btn" data-more="1" style="width:100%">Papar lagi (${full.length - list.length} lagi)</button></div>` : ''}</div>`;
 }
 
 function summaryText(rs, title) {
@@ -405,9 +454,9 @@ async function exportExcel(codes, title, fname) {
   D.ptj.forEach((_, i) => { const a = 'L' + (i + 2); if (s2[a]) s2[a].z = '0%'; });
   X.utils.book_append_sheet(wb, s2, 'Mengikut PTJ');
   const progRows = D.progs.map((p, i) => { const r = rec(p); const ev = S.ev[p.key] || {}; const sem = p[2] === 'SEMAKAN';
-    return [i + 1, p[0], lbl(p[0]), p[1], sem ? 'Dalam proses semakan' : p[2], r.tahap.join('; '), r.lvl, sem ? 'Dalam proses semakan' : stName(r.st), ev.tahap || '', (ev.files || []).length, [p[5] || '', ev.note || ''].filter(Boolean).join(' | ')]; });
-  const s3 = X.utils.aoa_to_sheet([['Bil.', 'Kod PTJ', 'PTJ', 'Program', 'Kerangka EXCEL', 'Tahap/spektrum ditetapkan', 'Peringkat', 'Status pembuktian', 'Tahap dicapai (dilaporkan PTJ)', 'Bil. fail bukti (dashboard)', 'Catatan']].concat(progRows));
-  s3['!cols'] = [{ wch: 5 }, { wch: 9 }, { wch: 44 }, { wch: 58 }, { wch: 16 }, { wch: 40 }, { wch: 10 }, { wch: 20 }, { wch: 28 }, { wch: 12 }, { wch: 50 }];
+    return [i + 1, p[0], lbl(p[0]), p[1], sem ? 'Dalam proses semakan' : p[2], r.tahap.join('; '), r.lvl, sem ? 'Dalam proses semakan' : stName(r.st), ev.tahap || '', (ev.links || []).map(l => l.u).join('\n'), ev.v ? (ev.v.s === 'ok' ? 'Telah disemak oleh CADe-Lead' : 'Perlu pembetulan') + ' (' + ev.v.t + ')' : '', [p[5] || '', ev.note || ''].filter(Boolean).join(' | ')]; });
+  const s3 = X.utils.aoa_to_sheet([['Bil.', 'Kod PTJ', 'PTJ', 'Program', 'Kerangka EXCEL', 'Tahap/spektrum ditetapkan', 'Peringkat', 'Status pembuktian', 'Tahap dicapai (dilaporkan PTJ)', 'Pautan bukti (Google Drive)', 'Semakan CADe-Lead', 'Catatan']].concat(progRows));
+  s3['!cols'] = [{ wch: 5 }, { wch: 9 }, { wch: 44 }, { wch: 58 }, { wch: 16 }, { wch: 40 }, { wch: 10 }, { wch: 20 }, { wch: 28 }, { wch: 45 }, { wch: 30 }, { wch: 50 }];
   X.utils.book_append_sheet(wb, s3, 'Senarai Program');
   const s4 = X.utils.aoa_to_sheet([['Bil.', 'PTJ', 'Program', 'Kerangka EXCEL', 'Tahap/spektrum ditetapkan', 'Catatan', 'Peringatan terakhir']]
     .concat(D.belum.map((r, i) => [i + 1, lbl(r.ptj), r.name, r.cat, r.tahap.join('; '), r.p[5] || '', (S.rem || {})[r.ptj] || ''])));
@@ -510,7 +559,7 @@ function vLogin() {
   <button class="btn pri" type="submit" style="min-height:50px">Log Masuk</button>
   <a href="#ringkasan" class="btn mobonly" style="display:none">Lihat Ringkasan Umum →</a>
   <div class="card" role="note" style="padding:12px 14px;font-size:13px;line-height:1.55;border-left:0;background:var(--warnb);color:var(--ink)"><b>Penafian CADe-Lead:</b> Dashboard ini hanya menggunakan alamat e-mel rasmi UPM yang dikemukakan oleh PTJ untuk didaftarkan sebagai ID pengguna. Kata laluan dashboard ini ditetapkan oleh Super Admin (Seksyen PPP, CADe-Lead) dengan kata laluan yang tetap (Sila rujuk emel anda sebagai rujukan kata laluan). CADe-Lead tidak meminta, menyimpan atau menggunakan kata laluan e-mel UPM anda. Jangan masukkan kata laluan e-mel UPM anda di sini.</div>
-  <div class="muted" style="font-size:12px">Akses berasaskan peranan: Pentadbir hanya boleh melihat dan mengemaskini pelaporan PTJ sendiri. Senarai akaun dikemas kini oleh CADe-Lead pada ${SYNCED}.</div></form></section></div>`;
+  <div class="muted" style="font-size:12px">Akses berasaskan peranan: Pentadbir hanya boleh melihat dan mengemaskini pelaporan PTJ sendiri. ${API ? 'Akaun dan data disegerakkan terus daripada Google Sheet CADe-Lead.' : 'Senarai akaun dikemas kini oleh CADe-Lead pada ' + SYNCED + '.'}</div></form></section></div>`;
 }
 
 function vAdmin() {
@@ -520,26 +569,33 @@ function vAdmin() {
   `<main class="wrap"><div class="row"><div><div class="muted">Program prasiswazah · kitaran ${esc(S.period.label)}</div><h1>Pemantauan Pelaksanaan Kerangka EXCEL@UPM</h1></div></div>
   <section class="card" style="background:#1B1F2A;color:#fff;border:0"><div class="row"><div><b style="font-size:16px">Tempoh pengisian ${esc(S.period.label)}: <span class="pill ${S.period.open ? 's-ok' : 's-bad'}">${S.period.open ? 'DIBUKA' : 'DITUTUP'}</span></b><div style="color:#C9CCD4;font-size:13px;margin-top:4px">Apabila ditutup, Pentadbir PTJ hanya boleh melihat (baca sahaja).</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end"><label class="f" style="color:#C9CCD4;font-size:12px">Tarikh buka<input type="date" id="pst" value="${esc(S.period.start)}" style="color:#1B1F2A;background:#fff"></label><label class="f" style="color:#C9CCD4;font-size:12px">Tarikh tutup<input type="date" id="pen" value="${esc(S.period.end)}" style="color:#1B1F2A;background:#fff"></label><button class="btn" id="tog">${S.period.open ? 'Tutup tempoh' : 'Buka tempoh'}</button></div></div></section>
-  <section class="grid">${kpi('Program aktif dengan Kerangka EXCEL', T.n, 'Bacelor 80 · Diploma 10 · +3 dalam semakan')}${kpi('Bukti telah dimuat naik', T.d + ' / ' + T.n, Math.round(T.d / T.n * 100) + '% program', Math.round(T.d / T.n * 100))}${kpi('Bukti belum dimuat naik', T.n - T.d, belum.length + ' PTJ perlu tindakan')}${kpi('Laporan PTJ dihantar', sent + ' / 17', pend.length + ' menunggu pengesahan')}</section>
+  <section class="grid">${kpi('Program aktif dengan Kerangka EXCEL', T.n, 'Bacelor 80 · Diploma 10 · +3 dalam semakan')}${kpi('Bukti telah dimuat naik', T.d + ' / ' + T.n, Math.round(T.d / T.n * 100) + '% program · ' + P.filter(p => (vSt(p) || {}).s === 'ok').length + ' telah disemak CADe-Lead', Math.round(T.d / T.n * 100))}${kpi('Bukti belum dimuat naik', T.n - T.d, belum.length + ' PTJ perlu tindakan')}${kpi('Laporan PTJ dihantar', sent + ' / 17', pend.length + ' menunggu pengesahan')}</section>
   ${exportPanel('super-all')}
   ${analytics(P, 'super', 'Ringkasan Pelaksanaan Kerangka EXCEL@UPM (Semua PTJ)')}
   <div class="split"><section class="card main" style="padding:18px 0 6px"><div style="padding:0 20px 12px"><h2>Status pembuktian &amp; laporan mengikut PTJ</h2></div>${ptjTable(true)}</section>
   <aside class="aside"><section class="card"><h2 style="margin-bottom:10px">Menunggu pengesahan</h2>${pend.length ? pend.map(c => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600">${esc(lbl(c))}</span><button class="btn" data-open="${c}">Semak</button></div>`).join('') : '<p class="muted" style="margin:0">Tiada laporan menunggu pengesahan.</p>'}</section>
-  <section class="card"><h2 style="margin-bottom:10px">Belum lengkap</h2>${belum.map(r => `<div class="row" style="padding:6px 0;font-size:14px"><span>${esc(lbl(r.c))}</span><b>${r.n - r.d} program</b></div>`).join('')}</section></aside></div></main>`;
+  <section class="card"><h2 style="margin-bottom:10px">Belum lengkap</h2>${belum.map(r => `<div class="row" style="padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)"><span>${esc(lbl(r.c))}<br><b>${r.n - r.d} program</b>${(S.rem || {})[r.c] ? ` <span class="muted" style="font-size:12px">· diingatkan ${esc(S.rem[r.c])}</span>` : ''}</span><button class="btn" data-rem="${r.c}">${(S.rem || {})[r.c] ? 'Ingatkan semula' : 'Ingatkan PTJ'}</button></div>`).join('')}</section></aside></div></main>`;
 }
 
-function progCards(c, editable) {
+function progCards(c, editable, asAdmin) {
   const list = P.filter(p => p[0] === c);
   return list.map(p => {
-    const ev = S.ev[p.key] || {}; const fs = fams(p[3]); const sem = p[2] === 'SEMAKAN'; const ok = done(p);
+    const ev = S.ev[p.key] || {}; const fs = fams(p[3]); const sem = p[2] === 'SEMAKAN'; const ok = done(p); const v = ev.v;
     const st = sem ? ['Dalam proses semakan', 's-grey'] : ok ? ['Telah dimuat naik', 's-ok'] : ['Belum dimuat naik', 's-bad'];
-    return `<article class="prog" data-k="${p.key}"><div class="row" style="align-items:flex-start"><div style="flex:1 1 320px"><div style="font-weight:800;font-size:15px">${esc(p[1])}</div>${p[5] ? `<div class="muted" style="margin-top:4px">${esc(p[5])}</div>` : ''}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${tag(p[2])}<span class="pill ${st[1]}">${st[0]}</span></div></div>
-    ${fs.length ? `<div style="font-size:14px"><span class="muted">Tahap/spektrum ditetapkan:</span> <b>${fs.map(([f, i]) => (fs.length > 1 ? f + ': ' : '') + L[f][i]).join(' · ')}</b>${ev.tahap ? `<br><span class="muted">Tahap dicapai (dilaporkan):</span> <b>${esc(ev.tahap)}</b>` : ''}${ev.note ? `<br><span class="muted">Catatan:</span> ${esc(ev.note)}` : ''}</div>` : ''}
-    ${(ev.files || []).length ? `<div class="files">${ev.files.map(f => `<div class="file"><b>${esc(f.n)}</b><span class="muted">${(f.s / 1024).toFixed(0)} KB · ${esc(f.t)}</span></div>`).join('')}</div>` : ''}
+    const vb = v ? (v.s === 'ok' ? `<span class="pill s-ok">✓ Telah disemak oleh CADe-Lead</span>` : `<span class="pill s-warn">! Perlu pembetulan</span>`) : (ok ? `<span class="pill s-grey">Menunggu semakan CADe-Lead</span>` : '');
+    return `<article class="prog" data-k="${p.key}"><div class="row" style="align-items:flex-start"><div style="flex:1 1 320px"><div style="font-weight:800;font-size:15px">${esc(p[1])}</div>${p[5] ? `<div class="muted" style="margin-top:4px">${esc(p[5])}</div>` : ''}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${tag(p[2])}<span class="pill ${st[1]}">${st[0]}</span>${vb}</div></div>
+    ${fs.length ? `<div style="font-size:14px"><span class="muted">Tahap/spektrum ditetapkan:</span> <b>${fs.map(([f, i]) => (fs.length > 1 ? f + ': ' : '') + L[f][i]).join(' · ')}</b>${ev.tahap ? `<br><span class="muted">Tahap dicapai (dilaporkan):</span> <b>${esc(ev.tahap)}</b>` : ''}${ev.note ? `<br><span class="muted">Catatan PTJ:</span> ${esc(ev.note)}` : ''}</div>` : ''}
+    ${(ev.links || []).length || (ev.files || []).length ? `<div class="files">${(ev.links || []).map((l, j) => `<div class="file"><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--red2)">Bukti ${j + 1}: buka di Google Drive ↗</a><span class="muted">${esc(l.t)}</span>${editable ? `<button class="btn" data-dlink="${p.key}" data-j="${j}" style="padding:4px 10px">Buang</button>` : ''}</div>`).join('')}${(ev.files || []).map(f => `<div class="file"><b>${esc(f.n)}</b><span class="muted">${(f.s / 1024).toFixed(0)} KB · ${esc(f.t)}</span></div>`).join('')}</div>` : ''}
+    ${v ? `<div style="font-size:13px" class="muted">${v.s === 'ok' ? 'Disemak' : 'Ditanda perlu pembetulan'} oleh ${esc(v.by)} · ${esc(v.t)}${v.note ? `<br><span style="color:inherit"><b>Ulasan CADe-Lead:</b> ${esc(v.note)}</span>` : ''}</div>` : ''}
+    ${asAdmin && !sem ? `<div class="vbox" style="display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px">
+      <label class="f">Ulasan CADe-Lead (pilihan)<textarea rows="2" data-vnote="${p.key}">${esc((v || {}).note || '')}</textarea></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${ok ? `<button class="btn pri" data-vok="${p.key}">✓ Telah disemak oleh CADe-Lead</button>` : `<span class="muted" style="align-self:center">Bukti belum dimuat naik — belum boleh disahkan.</span>`}<button class="btn" data-vfix="${p.key}">Perlu pembetulan</button>${v ? `<button class="btn" data-vund="${p.key}">Batal status semakan</button>` : ''}</div></div>` : ''}
     ${editable && !sem ? `<details><summary style="cursor:pointer;font-weight:700;color:var(--red2)">Muat naik bukti / kemaskini</summary><div style="display:grid;gap:10px;margin-top:10px">
+      <div class="muted" style="font-size:13px">Langkah: (1) Simpan fail bukti dalam folder Google Drive PTJ. (2) Klik kanan fail/folder → <b>Kongsi → Salin pautan</b>. (3) Tampal pautan di bawah.</div>
+      ${DRIVE[c] ? `<a class="btn" href="${esc(DRIVE[c])}" target="_blank" rel="noopener noreferrer" style="justify-self:start">📁 Buka folder Google Drive ${esc(c)} ↗</a>` : `<span class="muted" style="font-size:13px">Pautan folder Google Drive PTJ belum ditetapkan oleh CADe-Lead.</span>`}
       ${fs.map(([f], j) => `<label class="f">Spektrum ${f} dicapai<select data-tahap="${p.key}" data-j="${j}">${L[f].map(n => `<option>${n}</option>`).join('')}</select></label>`).join('')}
+      <label class="f">Pautan bukti Google Drive<input type="url" inputmode="url" placeholder="https://drive.google.com/..." data-link="${p.key}"></label>
       <label class="f">Catatan (pilihan)<textarea rows="2" data-note="${p.key}">${esc(ev.note || '')}</textarea></label>
-      <label class="f">Fail bukti (PDF, DOCX, XLSX, JPG, PNG · maks. 10 MB)<input type="file" multiple data-file="${p.key}" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"></label>
       <button class="btn pri" data-save="${p.key}">Simpan</button></div></details>` : ''}</article>`;
   }).join('');
 }
@@ -552,10 +608,10 @@ function vPTJ(c, asAdmin) {
     : topBar('Pelaporan Kerangka EXCEL@UPM', `<span class="pill s-blue">Akses terhad: ${esc(c)} sahaja</span><span><b>${esc(me.id)}</b><br><span style="color:#F3D6DB;font-size:12px">${esc(me.pr || '')}</span></span><a class="btn ghost" href="#ringkasan">Ringkasan Umum</a><button class="btn ghost" id="out">Log keluar</button>`);
   const notice = asAdmin ? '' : !S.period.open ? `<div class="card s-grey"><b>Tempoh pengisian telah ditutup oleh Super Admin.</b> Paparan baca sahaja.</div>` : st !== 'Belum dihantar' ? `<div class="card s-blue"><b>Laporan telah dihantar (${esc(st)}).</b> Paparan baca sahaja.</div>` : `<div class="card s-warn"><b>Tempoh pengisian ${esc(S.period.label)} dibuka${S.period.end ? ' sehingga ' + esc(S.period.end) : ''}.</b> Muat naik bukti bagi setiap program, kemudian hantar laporan kepada CADe-Lead.</div>`;
   return demoBar() + head + `<main class="wrap"><div><div class="muted">${esc(lbl(c))}</div><h1>${asAdmin ? 'Butiran pelaporan PTJ' : 'Pelaporan Pelaksanaan Kerangka EXCEL@UPM'}</h1></div>${notice}
-  <section class="grid">${kpi('Program dengan Kerangka EXCEL', a.length, P.filter(p => p[0] === c && p[2] === 'SEMAKAN').length + ' dalam proses semakan')}${kpi('Bukti telah dimuat naik', d + ' / ' + a.length, (a.length ? Math.round(d / a.length * 100) : 0) + '%', a.length ? Math.round(d / a.length * 100) : 0)}${kpi('Belum dimuat naik', a.length - d, 'program')}<div class="card k"><div class="l">Status laporan</div><div style="margin:10px 0"><span class="pill ${subCls(st)}" style="font-size:14px">${esc(st)}</span></div><div class="n">${(S.sub[c] || {}).t ? esc(S.sub[c].t) : ''}</div></div></section>
+  <section class="grid">${kpi('Program dengan Kerangka EXCEL', a.length, P.filter(p => p[0] === c && p[2] === 'SEMAKAN').length + ' dalam proses semakan')}${kpi('Bukti telah dimuat naik', d + ' / ' + a.length, (a.length ? Math.round(d / a.length * 100) : 0) + '%', a.length ? Math.round(d / a.length * 100) : 0)}${kpi('Disemak CADe-Lead', a.filter(p => (vSt(p) || {}).s === 'ok').length + ' / ' + d, a.filter(p => (vSt(p) || {}).s === 'fix').length + ' perlu pembetulan · ' + (a.length - d) + ' belum dimuat naik')}<div class="card k"><div class="l">Status laporan</div><div style="margin:10px 0"><span class="pill ${subCls(st)}" style="font-size:14px">${esc(st)}</span></div><div class="n">${(S.sub[c] || {}).t ? esc(S.sub[c].t) : ''}</div></div></section>
   ${exportPanel('ptj', c)}
   ${analytics(P.filter(p => p[0] === c), asAdmin ? 'super' : 'ptj', 'Ringkasan Pelaksanaan Kerangka EXCEL@UPM — ' + lbl(c), true)}
-  <section class="noPres" style="display:flex;flex-direction:column;gap:12px"><h2>Penetapan &amp; pembuktian mengikut program</h2>${progCards(c, editable)}</section>
+  <section class="noPres" style="display:flex;flex-direction:column;gap:12px"><h2>Penetapan &amp; pembuktian mengikut program</h2>${progCards(c, editable, asAdmin)}</section>
   <section class="card row noPres">${asAdmin
     ? (st === 'Dihantar' ? `<span>Laporan ini menunggu pengesahan anda.</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-ret="${c}">Kembalikan untuk pembetulan</button><button class="btn pri" data-ok="${c}">Sahkan laporan</button></div>` : `<span class="muted">Status laporan: ${esc(st)}</span>${st === 'Disahkan' ? `<button class="btn" data-ret="${c}">Buka semula</button>` : ''}`)
     : (editable ? `<span class="muted">Semak semua program sebelum menghantar. Selepas dihantar, laporan dikunci.</span><button class="btn pri" id="submit">Hantar laporan ${esc(S.period.label.split(' (')[0])} kepada CADe-Lead</button>` : `<span class="muted">Tiada tindakan diperlukan.</span>`)}</section></main>`;
@@ -575,7 +631,8 @@ function vPublic() {
 const app = document.getElementById('app');
 function render() {
   const pub = location.hash === '#ringkasan';
-  if (pub) app.innerHTML = vPublic();
+  if (ui.loading) app.innerHTML = `<div style="min-height:70vh;display:grid;place-items:center"><div class="muted" style="font-size:16px">Memuatkan data dashboard…</div></div>`;
+  else if (pub) app.innerHTML = vPublic();
   else if (!me) app.innerHTML = vLogin();
   else if (me.role === 'super') app.innerHTML = ui.view ? vPTJ(ui.view, true) : vAdmin();
   else app.innerHTML = vPTJ(me.ptj, false);
@@ -585,8 +642,16 @@ window.addEventListener('hashchange', () => { resetF(); render(); window.scrollT
 app.addEventListener('submit', async e => {
   if (e.target.id !== 'lf') return; e.preventDefault();
   const id = document.getElementById('uid').value.trim().toLowerCase(); const pw = document.getElementById('pw').value;
-  const acc = ACC.find(a => a.id === id);
   let h = ''; try { h = await sha(id + '|' + pw); } catch (er) { ui.err = 'Pelayar ini tidak menyokong log masuk selamat. Sila guna pelayar lain.'; return render(); }
+  if (API) {
+    const bt = e.target.querySelector('button[type=submit]'); if (bt) { bt.disabled = true; bt.textContent = 'Sedang log masuk…'; }
+    let r; try { r = await api({ a: 'login', id, h }); } catch (er) { r = { ok: false, err: 'Tidak dapat menghubungi pangkalan data. Semak sambungan internet.' }; }
+    if (!r.ok) { ui.err = r.err; return render(); }
+    TOK = r.tok; me = r.me; applyState(r.state); ui.err = ''; ui.view = null; resetF();
+    try { sessionStorage.setItem('excel-upm-me', JSON.stringify(me)); sessionStorage.setItem('excel-upm-tok', TOK); } catch (er) {}
+    return render();
+  }
+  const acc = ACC.find(a => a.id === id);
   if (!acc || acc.h !== h) { ui.err = 'E-mel/ID atau kata laluan tidak sah.'; return render(); }
   if (/digantung|tidak aktif/i.test(acc.st || '')) { ui.err = 'Akaun ini ' + acc.st.toLowerCase() + '. Sila hubungi Seksyen PPP, CADe-Lead.'; return render(); }
   me = { id: acc.id, role: acc.role, ptj: acc.ptj, pr: acc.pr }; ui.err = ''; ui.view = null; resetF();
@@ -609,25 +674,29 @@ app.addEventListener('click', e => {
   if (t.id === 'sumbtn') { const scope = me && me.role === 'ptj' ? P.filter(p => p[0] === me.ptj) : ui.view ? P.filter(p => p[0] === ui.view) : P;
     const txt = summaryText(filt(scope.filter(p => p[2] !== 'SEMAKAN').map(rec)), t.dataset.title); ui.sum = txt; render();
     try { navigator.clipboard.writeText(txt).then(() => toast('Ringkasan disalin'), () => toast('Salin teks dari kotak ringkasan')); } catch (er) { toast('Salin teks dari kotak ringkasan'); } return; }
-  if (t.dataset.rem) { S.rem = S.rem || {}; S.rem[t.dataset.rem] = new Date().toLocaleDateString('ms-MY'); save(); toast('Peringatan direkodkan untuk ' + t.dataset.rem); return render(); }
+  if (t.dataset.rem) { remindPTJ(t.dataset.rem); return; }
+  if (t.dataset.vok || t.dataset.vfix) { const k = t.dataset.vok || t.dataset.vfix; const nt = app.querySelector(`[data-vnote="${k}"]`); const s = t.dataset.vok ? 'ok' : 'fix'; const note = nt ? nt.value.trim() : ''; const pr = P.find(p => p.key === k);
+    commit({ a: 'verify', key: k, s, note, prog: pr ? pr[1] : '' }, () => { const ev = S.ev[k] || {}; ev.v = { s, by: me.id, t: new Date().toLocaleString('ms-MY'), note }; S.ev[k] = ev; }, s === 'ok' ? 'Ditanda: Telah disemak oleh CADe-Lead' : 'Ditanda: Perlu pembetulan'); return; }
+  if (t.dataset.vund) { const k = t.dataset.vund; commit({ a: 'verify', key: k, s: '' }, () => { const ev = S.ev[k] || {}; delete ev.v; S.ev[k] = ev; }, 'Status semakan dibatalkan'); return; }
   if (t.dataset.goto) { const el = app.querySelector('[data-k="' + t.dataset.goto + '"]'); if (el) { const d = el.querySelector('details'); if (d) d.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
-  if (t.id === 'out') { me = null; try { sessionStorage.removeItem('excel-upm-me'); } catch (er) {} history.replaceState(null, '', location.pathname); return render(); }
+  if (t.id === 'out') { doLogout(); return; }
   if (t.id === 'home') { history.replaceState(null, '', location.pathname); return render(); }
   if (t.id === 'back') { ui.view = null; resetF(); return render(); }
-  if (t.id === 'tog') { S.period.open = !S.period.open; S.period.start = document.getElementById('pst').value; S.period.end = document.getElementById('pen').value; save(); toast(S.period.open ? 'Tempoh pengisian dibuka' : 'Tempoh pengisian ditutup'); return render(); }
+  if (t.id === 'tog') { const open = !S.period.open, start = document.getElementById('pst').value, end = document.getElementById('pen').value;
+    commit({ a: 'period', open, start, end }, () => { S.period.open = open; S.period.start = start; S.period.end = end; }, open ? 'Tempoh pengisian dibuka' : 'Tempoh pengisian ditutup'); return; }
   if (t.dataset.cat) { ui.cat = t.dataset.cat; return render(); }
   if (t.dataset.open) { ui.view = t.dataset.open; resetF(); window.scrollTo(0, 0); return render(); }
-  if (t.dataset.ok) { S.sub[t.dataset.ok] = { status: 'Disahkan', t: 'Disahkan ' + new Date().toLocaleString('ms-MY') }; save(); toast('Laporan disahkan'); return render(); }
-  if (t.dataset.ret) { S.sub[t.dataset.ret] = { status: 'Belum dihantar', t: 'Dikembalikan ' + new Date().toLocaleString('ms-MY') }; save(); toast('Laporan dibuka semula untuk PTJ'); return render(); }
-  if (t.id === 'submit') { S.sub[me.ptj] = { status: 'Dihantar', t: 'Dihantar ' + new Date().toLocaleString('ms-MY') }; save(); toast('Laporan dihantar kepada CADe-Lead'); return render(); }
+  if (t.dataset.ok) { const c = t.dataset.ok; commit({ a: 'sub', ptj: c, status: 'Disahkan' }, () => { S.sub[c] = { status: 'Disahkan', t: 'Disahkan ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan disahkan'); return; }
+  if (t.dataset.ret) { const c = t.dataset.ret; commit({ a: 'sub', ptj: c, status: 'Belum dihantar' }, () => { S.sub[c] = { status: 'Belum dihantar', t: 'Dikembalikan ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan dibuka semula untuk PTJ'); return; }
+  if (t.id === 'submit') { const c = me.ptj; commit({ a: 'sub', ptj: c, status: 'Dihantar' }, () => { S.sub[c] = { status: 'Dihantar', t: 'Dihantar ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan dihantar kepada CADe-Lead'); return; }
+  if (t.dataset.dlink) { const k = t.dataset.dlink, j = +t.dataset.j; commit({ a: 'dlink', key: k, j }, () => { const ev = S.ev[k] || {}; (ev.links || []).splice(j, 1); S.ev[k] = ev; }, 'Pautan dibuang'); return; }
   if (t.dataset.save) {
-    const k = t.dataset.save; const ev = S.ev[k] || { files: [] };
-    const sels = app.querySelectorAll(`[data-tahap="${k}"]`); if (sels.length) ev.tahap = Array.from(sels).map(s => s.value).join(' · ');
-    const nt = app.querySelector(`[data-note="${k}"]`); if (nt) ev.note = nt.value.trim();
-    const fi = app.querySelector(`[data-file="${k}"]`); const now = new Date().toLocaleString('ms-MY');
-    let bad = 0;
-    if (fi && fi.files) Array.from(fi.files).forEach(f => { if (f.size > 10 * 1024 * 1024) { bad++; return; } ev.files = (ev.files || []).concat([{ n: f.name, s: f.size, t: now }]); });
-    S.ev[k] = ev; save(); toast(bad ? bad + ' fail melebihi 10 MB tidak diterima' : 'Maklumat disimpan'); render();
+    const k = t.dataset.save; const pr = P.find(p => p.key === k);
+    const sels = app.querySelectorAll(`[data-tahap="${k}"]`); const tahap = sels.length ? Array.from(sels).map(x => x.value).join(' · ') : null;
+    const nt = app.querySelector(`[data-note="${k}"]`); const note = nt ? nt.value.trim() : null;
+    const li = app.querySelector(`[data-link="${k}"]`); const u = li ? li.value.trim() : ''; const now = new Date().toLocaleString('ms-MY');
+    if (u && !isDrive(u)) { toast('Pautan mesti bermula dengan https://drive.google.com atau https://docs.google.com'); return; }
+    commit({ a: 'save', key: k, prog: pr ? pr[1] : '', link: u, tahap, note }, () => { const ev = S.ev[k] || {}; if (tahap != null) ev.tahap = tahap; if (note != null) ev.note = note; if (u) { ev.links = (ev.links || []).concat([{ u, t: now }]); if (ev.v && ev.v.s === 'fix') delete ev.v; } S.ev[k] = ev; }, u ? 'Pautan bukti disimpan' : 'Maklumat disimpan');
   }
 });
 app.addEventListener('keydown', e => { const m = e.target.closest('[data-f][role=button]'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); m.click(); } });
@@ -641,7 +710,7 @@ const labelStack = () => { for (const c of app.querySelectorAll('.stack td:not([
 new MutationObserver(labelStack).observe(app, { childList: true, subtree: true });
 app.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el) { const r = el.getBoundingClientRect(); showTip(el, r.left + r.width / 2, r.top); } });
 app.addEventListener('focusout', () => tip.hidden = true);
-render();
+boot();
 }
 </script>
 </body>
