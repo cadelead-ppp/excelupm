@@ -145,7 +145,7 @@ table{font-size:13px}
 <script src="config.js"></script>
 <script>
 {
-/* ===== DATA (Sumber: Data Kerangka EXCEL – Fakulti + Program (UG sahaja), RAW DATA, disemak 27 Dis 2026) ===== */
+/* ===== DATA (Sumber: Data Kerangka EXCEL – Fakulti + Program (UG sahaja), RAW DATA, disemak 30 Dis 2026) ===== */
 const PTJ = {
       FP: 'Fakulti Pertanian', FBSB: 'Fakulti Bioteknologi dan Sains Biomolekul', FSKTM: 'Fakulti Sains Komputer dan Teknologi Maklumat', FRSB: 'Fakulti Rekabentuk dan Senibina',
       FPP: 'Fakulti Pengajian Pendidikan', FK: 'Fakulti Kejuruteraan', FSPH: 'Fakulti Sains Pertanian dan Perhutanan (UPMS)', FKPS: 'Fakulti Kemanusiaan, Pengurusan dan Sains (UPMS)',
@@ -156,7 +156,7 @@ const PTJ = {
     const P = [
       ['FP',B+'Sains Akuakultur'+K_,'REAL','R5',1],['FP',B+'Sains Pertanian'+K_,'REAL','R5',1],['FP',B+'Sains Hortikultur'+K_,'REAL','R5',1],
       ['FP',B+'Sains Perniagaantani'+K_,'REAL','R6',1],['FP',B+'Sains Haiwan'+K_,'REAL','R6',1],
-      ['FP',B+'Teknologi Pertanian Pintar'+K_+' (3u1i)','IDEAL','CE',1,'Dalam proses semakan kurikulum (kerangka IDEAL); implementasi bermula Sem. 1 2026/2027'],['FP',B+'Sains Pengurusan Perladangan'+K_+' (3u1i)','IDEAL','CE',0],
+      ['FP',B+'Teknologi Pertanian Pintar'+K_+' (3u1i)','IDEAL','CE',0,'Dalam proses semakan kurikulum (kerangka IDEAL); implementasi bermula Sem. 1 2026/2027'],['FP',B+'Sains Pengurusan Perladangan'+K_+' (3u1i)','IDEAL','CE',1],
       ['FBSB',B+'Sains Biokimia'+K_,'REAL','R6',1],['FBSB',B+'Sains Mikrobiologi'+K_,'REAL','R6',1],['FBSB',B+'Sains Biologi Sel dan Molekul'+K_,'REAL','R6',1],['FBSB',B+'Sains Bioteknologi'+K_,'REAL','R6',1],
       ['FSKTM',B+'Sains Komputer'+K_,'IDEAL','II',0,SEM],['FSKTM',B+'Sains Komputer (Pengkomputeran Multimedia)'+K_,'IDEAL','II',0,SEM],
       ['FSKTM',B+'Sains Komputer (Rangkaian Komputer)'+K_,'IDEAL','II',0,SEM],['FSKTM',B+'Kejuruteraan Perisian'+K_,'IDEAL','II',0,SEM],
@@ -179,9 +179,9 @@ const PTJ = {
       ['FPSK',B+'Sains Kesihatan Persekitaran dan Pekerjaan'+K_,'IDEAL','II',1],['FPSK','Doktor Perubatan','SEMAKAN','',0,'Dalam proses semakan kurikulum (semakan JKKK semula)'],
       ['FPSK',B+'Kejururawatan'+K_,'IDEAL','II',0,'IDEAL melalui pendekatan konvensional — 7 kursus latihan klinikal (21.7% kredit teras)'],
       ['FBMK',B+'Sastera Bahasa dan Linguistik Melayu'+K_,'REAL','R5',1],['FBMK',B+'Sastera Bahasa Arab'+K_,'REAL','R5',1],
-      ['FBMK',B+'Sastera Pengajian Bahasa Perancis'+K_,'IDEAL','II',1,'Kohort pertama 2025/2026; kursus IDEAL bermula Sem. 1 Tahun 2'],['FBMK',B+'Sastera Kesusasteraan Melayu'+K_,'REAL','R5',0],
+      ['FBMK',B+'Sastera Kesusasteraan Melayu'+K_,'REAL','R5',0],
       ['FBMK',B+'Sastera Bahasa dan Linguistik Inggeris'+K_,'REAL','R5',0,JKKU],['FBMK',B+'Sastera Kesusasteraan Inggeris'+K_,'REAL','R5',0],
-      ['FBMK',B+'Sastera Pengajian Bahasa Cina'+K_,'REAL','R5',0,JKKU],['FBMK',B+'Sastera Pengajian Bahasa Jerman'+K_,'IDEAL','II',0,JKKU],['FBMK',B+'Komunikasi'+K_,'SEMAKAN','',0,JKKU],
+      ['FBMK',B+'Sastera Pengajian Bahasa Cina'+K_,'REAL','R5',0,JKKU],['FBMK',B+'Sastera Pengajian Bahasa Perancis'+K_,'IDEAL','II',1,'Kohort pertama 2025/2026; kursus IDEAL bermula Sem. 1 Tahun 2'],['FBMK',B+'Sastera Pengajian Bahasa Jerman'+K_,'IDEAL','II',0,JKKU],['FBMK',B+'Komunikasi'+K_,'SEMAKAN','',0,JKKU],
       ['FS',B+'Sains Biologi dengan Pendidikan (Kepujian)','REAL','R5',1],['FS',B+'Sains Fizik dengan Pendidikan (Kepujian)','REAL','R5',1],['FS',B+'Sains Kimia dengan Pendidikan (Kepujian)','REAL','R5',1],
       ['FS',B+'Sains Matematik dengan Pendidikan (Kepujian)','REAL','R5',1],['FS',B+'Sains Fizik Instrumentasi'+K_,'REAL','R5',1],['FS',B+'Sains Biologi'+K_,'REAL','R5',1],
       ['FS',B+'Sains Matematik'+K_,'REAL','R5',1],['FS',B+'Sains Statistik'+K_,'REAL','R5',1],['FS',B+'Sains Fizik'+K_,'REAL','R5',1],['FS',B+'Sains Kimia'+K_,'REAL','R5',1],
@@ -195,8 +195,8 @@ const LAIN = { FPP:'+1 dalam semakan', FSPH:'+1 tidak lulus JKPT', FKPS:'+1 tida
 PTJ.ASPutra = 'Pusat Asasi Sains Pertanian';
 /* ===== AKAUN (kata laluan disimpan sebagai cincangan SHA-256, bukan teks biasa) ===== */
 const ACC = [{"id": "cadeleadppp@upm.edu.my", "h": "76f61bf68c0bb4c66f0fab8e44b525eba4b461103e54e77f66fefd3d2e5f1cff", "role": "super", "st": "Belum Diaktifkan"}, {"id": "sbahrie@upm.edu.my", "h": "aa3ab0bb399259a959facb72190fbce055fd92010aec88869b9469ef1f71ccd2", "role": "super", "st": "Belum Diaktifkan"}, {"id": "syafiqah.aminuddin@upm.edu.my", "h": "60e9f2e0531457f67fa77d5346a4bff370740c96deb001e78693df1ce3f5da44", "role": "super", "st": "Belum Diaktifkan"}, {"id": "surayamuda@upm.edu.my", "h": "1cefb59b1ebc30aae06338cd68ca73e5d75d6010a2b25c14f701450e059abf32", "role": "super", "st": "Belum Diaktifkan"}, {"id": "nor_yasmin@upm.edu.my", "h": "9fdda31578759d76e18c548a826a4818dae44f54fb1099ddb0b73142bd97e229", "role": "super", "st": "Belum Diaktifkan"}];
-const SYNCED = '27 Disember 2026';
-let DRIVE = {"FP": "https://drive.google.com/drive/folders/1C2c1RVnfiVfY4XFnWn2owMxBWaENIZ0v", "FBSB": "https://drive.google.com/drive/folders/1cjy5Vlvb19kHNCklBEusne_f48sjlGCW", "FSKTM": "https://drive.google.com/drive/folders/1pschmDNuenZ-TJU8XH1iPuz5o3hhDb_q", "FRSB": "https://drive.google.com/drive/folders/1-rAaMln7nC5tvR0IVxtNmbY3UC3JlQpL", "FPP": "https://drive.google.com/drive/folders/1_lRHp4gaOrBPNWtmovAU2eK-QultKVrc", "FK": "https://drive.google.com/drive/folders/1EKLtFIubV1JA3qAv9sNtTAVToNxCmQS7", "FSPH": "https://drive.google.com/drive/folders/1QwQgEfMWu3XKzW67CPBqUf3GYLhqSzXb", "FKPS": "https://drive.google.com/drive/folders/12ohzT0CqIZQwFVckQK9TjxKizvAFo5Ty", "FSTM": "https://drive.google.com/drive/folders/1KFGs7jFWWs1wFK6tILpZXpOullLST6Rr", "FHAS": "https://drive.google.com/drive/folders/15r_AbF9wFfqxpr4Emr67rKvp1LtdMYD9", "FEM": "https://drive.google.com/drive/folders/1RvZ47xilP7Gf0iuIkxwpsH2mxSOpMxWq", "FPSK": "https://drive.google.com/drive/folders/1KF2SMmldURa2n9FE92jIxPnLLduVJIam", "FBMK": "https://drive.google.com/drive/folders/1n6WLJ7oHV7rT3e7dy-pX3vySg2pn8hBZ", "FS": "https://drive.google.com/drive/folders/1yUeKSNO7CUKkVJfgIIsVuZJbsynImv6U", "FPV": "https://drive.google.com/drive/folders/1yM6vkSSmwZsJ66_fHgF3YLAvFUrjmIoQ", "SBE": "https://drive.google.com/drive/folders/1rmTXVnRT8T2_Ex3s_GnyhJqPUoLpGtez", "ASPutra": "https://drive.google.com/drive/folders/1VhSOakL-hvlOT56hg2GPYZeESnO85-8Q"}; /* pautan folder Google Drive bukti mengikut PTJ */
+const SYNCED = '30 Disember 2026';
+let DRIVE = {}; /* pautan folder Google Drive bukti mengikut PTJ */
 const API = String(window.EXCEL_UPM_API || '').trim(); /* URL aplikasi web Google Apps Script (config.js) */
 let EMAILS = {}; let TOK = ''; try { TOK = sessionStorage.getItem('excel-upm-tok') || ''; } catch (e) {}
 
@@ -223,7 +223,10 @@ S.dk = new Set();
 if (!API) { try { const raw = localStorage.getItem(SKEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {} }
 const save = () => { if (API) return; try { const o = Object.assign({}, S); delete o.dk; localStorage.setItem(SKEY, JSON.stringify(o)); } catch (e) {} };
 async function api(body) { const r = await fetch(API, { method: 'POST', body: JSON.stringify(body), redirect: 'follow' }); return r.json(); }
-function applyState(st) { S.period = st.period || S.period; S.ev = st.ev || {}; S.sub = st.sub || {}; S.rem = st.rem || {}; S.dk = new Set(st.dk || []); if (st.drive && Object.keys(st.drive).length) DRIVE = Object.assign({}, DRIVE, st.drive); EMAILS = st.emails || {}; }
+const nn = t => String(t || '').replace(/\(3u1i\)/ig, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const P0 = P.map(p => p[4]);
+function applyState(st) {
+  if (st.raw && Object.keys(st.raw).length) P.forEach((p, i) => { const v = st.raw[nn(p[1])]; p[4] = v == null ? P0[i] : v; }); S.period = st.period || S.period; S.ev = st.ev || {}; S.sub = st.sub || {}; S.rem = st.rem || {}; S.dk = new Set(st.dk || []); if (st.drive && Object.keys(st.drive).length) DRIVE = Object.assign({}, DRIVE, st.drive); EMAILS = st.emails || {}; }
 let busy = false;
 async function commit(payload, local, msg) {
   if (!API) { local(); save(); if (msg) toast(msg); render(); return true; }
@@ -251,7 +254,7 @@ const resetF = () => { ui.f = { cat: null, ptj: null, st: null, lvl: null, tahap
 
 const done = p => { const e = S.ev[p.key] || {}; return p[2] !== 'SEMAKAN' && (p[4] === 1 || (e.files || []).length > 0 || (e.links || []).length > 0 || S.dk.has(p.key)); };
 const vSt = p => (S.ev[p.key] || {}).v || null; /* {s:'ok'|'fix', by, t, note} */
-const folderBtn = (c, small) => DRIVE[c] ? `<a class="btn${small ? '' : ' pri'}" href="${esc(DRIVE[c])}" target="_blank" rel="noopener noreferrer"${small ? ' style="padding:6px 10px;font-size:13px;white-space:nowrap"' : ''}>📁 ${small ? 'Folder' : 'Buka folder Google Drive ' + esc(c)} ↗</a>` : (small ? '<span class="muted">–</span>' : '');
+const folderBtn = (c, small) => (me && me.role === 'super' && DRIVE[c]) ? `<a class="btn${small ? '' : ' pri'}" href="${esc(DRIVE[c])}" target="_blank" rel="noopener noreferrer"${small ? ' style="padding:6px 10px;font-size:13px;white-space:nowrap"' : ''}>📁 ${small ? 'Folder' : 'Buka folder Google Drive ' + esc(c)} ↗</a>` : (small ? '<span class="muted">–</span>' : '');
 const isDrive = u => /^https:\/\/(drive|docs)\.google\.com\//i.test(u || '');
 const ptjEmails = c => API ? (EMAILS[c] || []) : ACC.filter(a => a.role === 'ptj' && a.ptj === c && !/digantung|tidak aktif/i.test(a.st || '')).map(a => a.id);
 function remindPTJ(c) {
@@ -262,7 +265,7 @@ function remindPTJ(c) {
     'Ini adalah peringatan daripada Seksyen PPP, CADe-Lead berhubung pelaporan pelaksanaan Kerangka EXCEL@UPM bagi kitaran ' + S.period.label + '.' + (S.period.end ? ' Tarikh tutup pengisian: ' + S.period.end + '.' : ''), ''];
   if (bel.length) { lines.push('Program yang belum memuat naik bukti (' + bel.length + '):'); bel.slice(0, 25).forEach((p, i) => lines.push((i + 1) + '. ' + p[1])); if (bel.length > 25) lines.push('... dan ' + (bel.length - 25) + ' program lagi'); lines.push(''); }
   if (fix.length) { lines.push('Bukti yang perlu dibetulkan (' + fix.length + '):'); fix.forEach((p, i) => lines.push((i + 1) + '. ' + p[1] + (vSt(p).note ? ' — ' + vSt(p).note : ''))); lines.push(''); }
-  lines.push('Sila simpan fail bukti dalam folder Google Drive PTJ' + (DRIVE[c] ? ' (' + DRIVE[c] + ')' : '') + ' dan masukkan pautannya dalam dashboard:', url, '', 'Sekian, terima kasih.', '', 'Seksyen Pembangunan Pengajaran dan Pembelajaran (PPP)', 'CADe-Lead, Universiti Putra Malaysia');
+  lines.push('Sila log masuk ke dashboard dan muat naik fail bukti bagi setiap program melalui butang "Muat naik bukti":', url, '', 'Sekian, terima kasih.', '', 'Seksyen Pembangunan Pengajaran dan Pembelajaran (PPP)', 'CADe-Lead, Universiti Putra Malaysia');
   const subj = 'Peringatan: Pelaporan Kerangka EXCEL@UPM ' + S.period.label + ' — ' + c;
   const rec = () => commit({ a: 'rem', ptj: c }, () => { S.rem = S.rem || {}; S.rem[c] = new Date().toLocaleDateString('ms-MY'); });
   if (!em.length) { rec(); const txt = subj + '\n\n' + lines.join('\n'); const no = 'Tiada e-mel pentadbir ' + c + ' didaftarkan dalam Sheet';
@@ -586,18 +589,18 @@ function progCards(c, editable, asAdmin) {
     const vb = v ? (v.s === 'ok' ? `<span class="pill s-ok">✓ Telah disemak oleh CADe-Lead</span>` : `<span class="pill s-warn">! Perlu pembetulan</span>`) : (ok ? `<span class="pill s-grey">Menunggu semakan CADe-Lead</span>` : '');
     return `<article class="prog" data-k="${p.key}"><div class="row" style="align-items:flex-start"><div style="flex:1 1 320px"><div style="font-weight:800;font-size:15px">${esc(p[1])}</div>${p[5] ? `<div class="muted" style="margin-top:4px">${esc(p[5])}</div>` : ''}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${tag(p[2])}<span class="pill ${st[1]}">${st[0]}</span>${vb}</div></div>
     ${fs.length ? `<div style="font-size:14px"><span class="muted">Tahap/spektrum ditetapkan:</span> <b>${fs.map(([f, i]) => (fs.length > 1 ? f + ': ' : '') + L[f][i]).join(' · ')}</b>${ev.tahap ? `<br><span class="muted">Tahap dicapai (dilaporkan):</span> <b>${esc(ev.tahap)}</b>` : ''}${ev.note ? `<br><span class="muted">Catatan PTJ:</span> ${esc(ev.note)}` : ''}</div>` : ''}
-    ${(ev.links || []).length || (ev.files || []).length ? `<div class="files">${(ev.links || []).map((l, j) => `<div class="file"><a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--red2)">Bukti ${j + 1}: buka di Google Drive ↗</a><span class="muted">${esc(l.t)}</span>${editable ? `<button class="btn" data-dlink="${p.key}" data-j="${j}" style="padding:4px 10px">Buang</button>` : ''}</div>`).join('')}${(ev.files || []).map(f => `<div class="file"><b>${esc(f.n)}</b><span class="muted">${(f.s / 1024).toFixed(0)} KB · ${esc(f.t)}</span></div>`).join('')}</div>` : ''}
+    ${(ev.links || []).length || (ev.files || []).length ? `<div class="files">${(ev.links || []).map((l, j) => `<div class="file">${l.u && me.role === 'super' ? `<a href="${esc(l.u)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:var(--red2)">📄 ${esc(l.n || 'Bukti ' + (j + 1))} ↗</a>` : `<b>📄 ${esc(l.n || 'Bukti ' + (j + 1))}</b>`}<span class="muted">${esc(l.t || '')}</span>${editable ? `<button class="btn" data-dlink="${p.key}" data-j="${j}" style="padding:4px 10px">Buang</button>` : ''}</div>`).join('')}${(ev.files || []).map(f => `<div class="file"><b>${esc(f.n)}</b><span class="muted">${(f.s / 1024).toFixed(0)} KB · ${esc(f.t)}</span></div>`).join('')}</div>` : ''}
     ${v ? `<div style="font-size:13px" class="muted">${v.s === 'ok' ? 'Disemak' : 'Ditanda perlu pembetulan'} oleh ${esc(v.by)} · ${esc(v.t)}${v.note ? `<br><span style="color:inherit"><b>Ulasan CADe-Lead:</b> ${esc(v.note)}</span>` : ''}</div>` : ''}
     ${asAdmin && !sem ? `<div class="vbox" style="display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px">
       <label class="f">Ulasan CADe-Lead (pilihan)<textarea rows="2" data-vnote="${p.key}">${esc((v || {}).note || '')}</textarea></label>
       <div style="display:flex;gap:8px;flex-wrap:wrap">${ok ? `<button class="btn pri" data-vok="${p.key}">✓ Telah disemak oleh CADe-Lead</button>` : `<span class="muted" style="align-self:center">Bukti belum dimuat naik — belum boleh disahkan.</span>`}<button class="btn" data-vfix="${p.key}">Perlu pembetulan</button>${v ? `<button class="btn" data-vund="${p.key}">Batal status semakan</button>` : ''}</div></div>` : ''}
-    ${editable && !sem ? `<details><summary style="cursor:pointer;font-weight:700;color:var(--red2)">Muat naik bukti / kemaskini</summary><div style="display:grid;gap:10px;margin-top:10px">
-      <div class="muted" style="font-size:13px">Langkah: (1) Simpan fail bukti dalam folder Google Drive PTJ. (2) Klik kanan fail/folder → <b>Kongsi → Salin pautan</b>. (3) Tampal pautan di bawah.</div>
-      ${DRIVE[c] ? `<a class="btn" href="${esc(DRIVE[c])}" target="_blank" rel="noopener noreferrer" style="justify-self:start">📁 Buka folder Google Drive ${esc(c)} ↗</a>` : `<span class="muted" style="font-size:13px">Pautan folder Google Drive PTJ belum ditetapkan oleh CADe-Lead.</span>`}
+    ${editable && !sem ? `<details><summary style="cursor:pointer;font-weight:700;color:var(--red2)">⬆ Muat naik bukti / kemaskini</summary><div style="display:grid;gap:10px;margin-top:10px">
+      <div class="muted" style="font-size:13px">Pilih fail bukti dan klik <b>Muat naik &amp; Simpan</b>. Fail disimpan terus dalam folder Google Drive PTJ anda yang diurus oleh CADe-Lead, dan status program dikemas kini sebagai <b>Telah Dimuatnaik</b>.</div>
       ${fs.map(([f], j) => `<label class="f">Spektrum ${f} dicapai<select data-tahap="${p.key}" data-j="${j}">${L[f].map(n => `<option>${n}</option>`).join('')}</select></label>`).join('')}
-      <label class="f">Pautan bukti Google Drive<input type="url" inputmode="url" placeholder="https://drive.google.com/..." data-link="${p.key}"></label>
+      <label class="f">Fail bukti (PDF, Word, Excel, PowerPoint atau imej; maksimum 20 MB setiap fail)<input type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" data-file="${p.key}"></label>
+      <div class="muted" data-prog="${p.key}" style="font-size:13px" aria-live="polite"></div>
       <label class="f">Catatan (pilihan)<textarea rows="2" data-note="${p.key}">${esc(ev.note || '')}</textarea></label>
-      <button class="btn pri" data-save="${p.key}">Simpan</button></div></details>` : ''}</article>`;
+      <button class="btn pri" data-save="${p.key}">⬆ Muat naik &amp; Simpan</button></div></details>` : ''}</article>`;
   }).join('');
 }
 
@@ -763,14 +766,31 @@ app.addEventListener('click', e => {
   if (t.dataset.ok) { const c = t.dataset.ok; commit({ a: 'sub', ptj: c, status: 'Disahkan' }, () => { S.sub[c] = { status: 'Disahkan', t: 'Disahkan ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan disahkan'); return; }
   if (t.dataset.ret) { const c = t.dataset.ret; commit({ a: 'sub', ptj: c, status: 'Belum dihantar' }, () => { S.sub[c] = { status: 'Belum dihantar', t: 'Dikembalikan ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan dibuka semula untuk PTJ'); return; }
   if (t.id === 'submit') { const c = me.ptj; commit({ a: 'sub', ptj: c, status: 'Dihantar' }, () => { S.sub[c] = { status: 'Dihantar', t: 'Dihantar ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan dihantar kepada CADe-Lead'); return; }
-  if (t.dataset.dlink) { const k = t.dataset.dlink, j = +t.dataset.j; commit({ a: 'dlink', key: k, j }, () => { const ev = S.ev[k] || {}; (ev.links || []).splice(j, 1); S.ev[k] = ev; }, 'Pautan dibuang'); return; }
+  if (t.dataset.dlink) { const k = t.dataset.dlink, j = +t.dataset.j; commit({ a: 'dlink', key: k, j }, () => { const ev = S.ev[k] || {}; (ev.links || []).splice(j, 1); S.ev[k] = ev; }, 'Bukti dibuang'); return; }
   if (t.dataset.save) {
     const k = t.dataset.save; const pr = P.find(p => p.key === k);
     const sels = app.querySelectorAll(`[data-tahap="${k}"]`); const tahap = sels.length ? Array.from(sels).map(x => x.value).join(' · ') : null;
     const nt = app.querySelector(`[data-note="${k}"]`); const note = nt ? nt.value.trim() : null;
-    const li = app.querySelector(`[data-link="${k}"]`); const u = li ? li.value.trim() : ''; const now = new Date().toLocaleString('ms-MY');
-    if (u && !isDrive(u)) { toast('Pautan mesti bermula dengan https://drive.google.com atau https://docs.google.com'); return; }
-    commit({ a: 'save', key: k, prog: pr ? pr[1] : '', link: u, tahap, note }, () => { const ev = S.ev[k] || {}; if (tahap != null) ev.tahap = tahap; if (note != null) ev.note = note; if (u) { ev.links = (ev.links || []).concat([{ u, t: now }]); if (ev.v && ev.v.s === 'fix') delete ev.v; } S.ev[k] = ev; }, u ? 'Pautan bukti disimpan' : 'Maklumat disimpan');
+    const fi = app.querySelector(`[data-file="${k}"]`); const files = fi && fi.files ? Array.from(fi.files) : [];
+    const big = files.filter(f => f.size > 20 * 1024 * 1024); if (big.length) { toast(big.map(f => f.name).join(', ') + ' melebihi 20 MB'); return; }
+    const now = new Date().toLocaleString('ms-MY');
+    if (!API) { commit({}, () => { const ev = S.ev[k] || {}; if (tahap != null) ev.tahap = tahap; if (note != null) ev.note = note; files.forEach(f => { ev.files = (ev.files || []).concat([{ n: f.name, s: f.size, t: now }]); }); S.ev[k] = ev; }, files.length ? files.length + ' fail direkodkan' : 'Maklumat disimpan'); return; }
+    if (busy) return;
+    const pg = app.querySelector(`[data-prog="${k}"]`); const say = m => { if (pg) pg.textContent = m; };
+    const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = () => no(r.error); r.readAsDataURL(f); });
+    (async () => {
+      let done = 0, rawMsg = '';
+      for (const f of files) {
+        say(`Memuat naik ${done + 1}/${files.length}: ${f.name}…`); busy = true; document.body.classList.add('busy');
+        try { const data = await b64(f); const r = await api({ a: 'upload', tok: TOK, key: k, prog: pr ? pr[1] : '', name: f.name, mime: f.type || 'application/octet-stream', data });
+          if (!r.ok) { busy = false; document.body.classList.remove('busy'); if (r.err === 'SESSION') return doLogout('Sesi tamat. Sila log masuk semula.'); say(''); toast(f.name + ': ' + r.err); return; }
+          applyState(r.state); rawMsg = (r.info || {}).raw || ''; done++;
+        } catch (e) { busy = false; document.body.classList.remove('busy'); say(''); toast('Gagal memuat naik ' + f.name + '. Semak sambungan internet dan cuba lagi.'); return; }
+        busy = false; document.body.classList.remove('busy');
+      }
+      const ok = await commit({ a: 'save', key: k, prog: pr ? pr[1] : '', link: '', tahap, note }, () => {}, '');
+      if (ok !== false) toast(done ? done + ' fail dimuat naik' + (rawMsg === 'dikemas kini' ? ' · RAW DATA: Telah Dimuatnaik' : '') : 'Maklumat disimpan');
+    })();
   }
 });
 app.addEventListener('change', e => { if (e.target.id === 'ukod') { ui.ukod = e.target.value; ui.udel = null; render(); } });
