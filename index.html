@@ -286,6 +286,8 @@ const compOf = c => { const a = active(c); const d = a.filter(done).length; retu
 const compBadge = (c, chips) => { const m = compOf(c); if (!m.n) return '<span class="muted">–</span>'; const main = m.b ? `<span class="sb sb-o">BELUM LENGKAP</span>` : `<span class="sb sb-g">✓ LENGKAP</span>`;
   return chips ? `<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">${main}${m.d ? `<span class="sb sb-g" style="font-size:11.5px;padding:4px 10px">${m.d} Program – TELAH DIHANTAR</span>` : ''}${m.b ? `<span class="sb sb-y" style="font-size:11.5px;padding:4px 10px">${m.b} Program – BELUM DIHANTAR</span>` : ''}</div>` : main; };
 const actionAlert = (n, b, scope) => !n ? '' : b ? `<div class="alert alert-o noPres" role="status"><span style="font-size:22px">⚠</span><div>Masih terdapat Bukti Pelaporan Program Yang Belum Lengkap<small>${b} daripada ${n} program${scope ? ' ' + scope : ''} belum memuat naik bukti pelaporan.</small></div></div>` : `<div class="alert alert-g noPres" role="status"><span style="font-size:22px">✓</span><div>Status Tindakan Telah Lengkap<small>Semua ${n} program${scope ? ' ' + scope : ''} telah memuat naik bukti pelaporan.</small></div></div>`;
+const todayISO = () => { const d = new Date(Date.now() + 8 * 3600e3); return d.toISOString().slice(0, 10); };
+const pastEnd = () => !!S.period.end && todayISO() > S.period.end;
 const verifiedAll = () => ORDER.filter(c => active(c).length).every(c => subSt(c) === 'Disahkan');
 const verifiedCount = () => { const L = ORDER.filter(c => active(c).length); return [L.filter(c => subSt(c) === 'Disahkan').length, L.length]; };
 function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 2600); }
@@ -601,7 +603,13 @@ function vAdmin() {
   <div class="split"><section class="card main" style="padding:18px 0 6px"><div style="padding:0 20px 12px"><h2>Status pembuktian &amp; laporan mengikut PTJ</h2></div>${ptjTable(true)}</section>
   <aside class="aside"><section class="card"><h2 style="margin-bottom:10px">Menunggu pengesahan</h2>${pend.length ? pend.map(c => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span style="font-weight:600">${esc(lbl(c))}</span><button class="btn" data-open="${c}">Semak</button></div>`).join('') : '<p class="muted" style="margin:0">Tiada laporan menunggu pengesahan.</p>'}</section>
   <section class="card"><h2 style="margin-bottom:10px">Belum lengkap</h2>${belum.length ? '' : '<p class="muted" style="margin:0">Semua PTJ telah lengkap.</p>'}${belum.map(r => `<div class="row" style="padding:8px 0;font-size:14px;border-bottom:1px solid var(--line)"><span>${esc(lbl(r.c))}<br><b>${r.n - r.d} program</b>${(S.rem || {})[r.c] ? ` <span class="muted" style="font-size:12px">· diingatkan ${esc(S.rem[r.c])}${remNote(r.c)}</span>` : ''}</span><button class="btn" data-rem="${r.c}">${(S.rem || {})[r.c] ? 'Ingatkan semula' : 'Ingatkan PTJ'}</button></div>`).join('')}</section></aside></div>
-  ${actionAlert(T.n, T.n - T.d, 'di semua PTJ' + (belum.length ? ' (' + belum.length + ' PTJ)' : ''))}</main>`;
+  ${actionAlert(T.n, T.n - T.d, 'di semua PTJ' + (belum.length ? ' (' + belum.length + ' PTJ)' : ''))}
+  ${API ? `<section class="card noPres" style="display:grid;gap:10px;border:1px dashed #B3261E"><h2 style="margin:0">Pengurusan data semester</h2>
+  <p class="muted" style="margin:0;font-size:13.5px">Kosongkan data bukti <b>${esc(S.period.label)}</b> untuk memulakan analisis baharu, atau membuang data percubaan bagi satu PTJ. Akaun pentadbir tidak disentuh.</p>
+  <ul class="muted" style="margin:0;padding-left:18px;font-size:13px"><li><b>Semua PTJ</b>: rekod bukti dan laporan semester ini dipadam; fail yang dimuat naik melalui dashboard dipindah ke Sampah Drive; status RAW DATA diarkibkan (tab ARKIB STATUS PEMBUKTIAN) dan ditetapkan semula kepada Belum Dimuatnaik; folder semester dicipta dalam setiap folder PTJ. Fail data awal PTJ dalam folder tidak disentuh.</li><li><b>Satu PTJ</b>: rekod bukti dan laporan PTJ itu sahaja dipadam, dan status RAW DATA yang ditanda oleh dashboard dikembalikan kepada asal.</li></ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="f">Skop<select id="fscope"><option value="ALL">Semua PTJ (mula semester baharu)</option>${ORDER.filter(k => active(k).length).map(k => `<option value="${k}">${esc(lbl(k))}</option>`).join('')}</select></label>
+  <label class="f">Taip KOSONGKAN untuk mengesahkan<input id="fconf" type="text" autocomplete="off" placeholder="KOSONGKAN"></label>
+  <button class="btn red" data-flush="1">🗑 Kosongkan data</button></div></section>` : ''}</main>`;
 }
 
 function progCards(c, editable, asAdmin) {
@@ -628,12 +636,12 @@ function progCards(c, editable, asAdmin) {
 }
 
 function vPTJ(c, asAdmin) {
-  const a = active(c); const d = a.filter(done).length; const st = subSt(c); const locked = !S.period.open || st !== 'Belum dihantar';
+  const a = active(c); const d = a.filter(done).length; const st = subSt(c); const ended = pastEnd(); const locked = !S.period.open || ended || st === 'Disahkan';
   const editable = !asAdmin && !locked;
   const head = asAdmin
     ? topBar('Semakan PTJ — Super Admin', `<button class="btn ghost" id="back">← Kembali ke Dashboard</button><button class="btn ghost" id="out">Log keluar</button>`)
     : topBar('Pelaporan Kerangka EXCEL@UPM', `<span class="pill s-blue">Akses terhad: ${esc(c)} sahaja</span><span><b>${esc(me.id)}</b><br><span style="color:#F3D6DB;font-size:12px">${esc(me.pr || '')}</span></span><a class="btn ghost" href="#ringkasan">Ringkasan Umum</a><button class="btn ghost" id="out">Log keluar</button>`);
-  const notice = asAdmin ? '' : !S.period.open ? `<div class="card s-grey"><b>Tempoh pengisian telah ditutup oleh Super Admin.</b> Paparan baca sahaja.</div>` : st !== 'Belum dihantar' ? `<div class="card s-blue"><b>Laporan telah dihantar (${esc(st)}).</b> Paparan baca sahaja.</div>` : `<div class="card s-warn"><b>Tempoh pengisian ${esc(S.period.label)} dibuka${S.period.end ? ' sehingga ' + esc(S.period.end) : ''}.</b> Muat naik bukti bagi setiap program, kemudian hantar laporan kepada CADe-Lead.</div>`;
+  const notice = asAdmin ? '' : !S.period.open ? `<div class="card s-grey"><b>Tempoh pengisian telah ditutup oleh Super Admin.</b> Paparan baca sahaja.</div>` : ended ? `<div class="card s-grey"><b>Tempoh pengisian ${esc(S.period.label)} telah tamat pada ${esc(S.period.end)}.</b> Paparan baca sahaja.</div>` : st === 'Disahkan' ? `<div class="card s-ok"><b>Laporan telah disahkan oleh CADe-Lead.</b> Bukti dikunci. Hubungi CADe-Lead jika perlu dibuka semula.</div>` : st === 'Dihantar' ? `<div class="card s-blue"><b>Laporan telah dihantar kepada CADe-Lead.</b> Anda masih boleh menambah, mengemaskini atau menghapus bukti${S.period.end ? ' sehingga ' + esc(S.period.end) : ' selagi tempoh pengisian dibuka'}. Setiap perubahan direkodkan dan disemak semula oleh CADe-Lead.</div>` : `<div class="card s-warn"><b>Tempoh pengisian ${esc(S.period.label)} dibuka${S.period.end ? ' sehingga ' + esc(S.period.end) : ''}.</b> Muat naik bukti bagi setiap program, kemudian hantar laporan kepada CADe-Lead.</div>`;
   return demoBar() + head + `<main class="wrap"><div class="row" style="align-items:flex-end"><div><div class="muted">${esc(lbl(c))}</div><h1>${asAdmin ? 'Butiran pelaporan PTJ' : 'Pelaporan Pelaksanaan Kerangka EXCEL@UPM'}</h1></div><div class="noPres">${folderBtn(c)}</div></div>${notice}
   <section class="grid">${kpi('Program dengan Kerangka EXCEL', a.length, P.filter(p => p[0] === c && p[2] === 'SEMAKAN').length + ' dalam proses semakan')}<div class="card k"><div class="l">Status bukti program</div><div class="v" style="margin-top:4px">${d} / ${a.length}</div><div style="margin:8px 0 4px">${compBadge(c, true)}</div></div>${kpi('Disemak CADe-Lead', a.filter(p => (vSt(p) || {}).s === 'ok').length + ' / ' + d, a.filter(p => (vSt(p) || {}).s === 'fix').length + ' perlu pembetulan · ' + (a.length - d) + ' belum dimuat naik')}<div class="card k"><div class="l">Status laporan</div><div style="margin:10px 0">${subBadge(c, true)}</div><div class="n">${(S.sub[c] || {}).t ? '🕒 ' + esc(S.sub[c].t) : 'Belum dihantar kepada CADe-Lead'}</div></div></section>
   ${exportPanel('ptj', c)}
@@ -642,7 +650,7 @@ function vPTJ(c, asAdmin) {
   ${actionAlert(a.length, a.length - d, 'dalam ' + c)}
   <section class="card row noPres">${asAdmin
     ? (st === 'Dihantar' ? `<span>Laporan ini menunggu pengesahan anda.</span><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-ret="${c}">Kembalikan untuk pembetulan</button><button class="btn pri" data-ok="${c}">Sahkan laporan</button></div>` : `<span class="muted">Status laporan: ${esc(st)}</span>${st === 'Disahkan' ? `<button class="btn" data-ret="${c}">Buka semula</button>` : ''}`)
-    : (editable ? `<span class="muted">Semak semua program sebelum menghantar. Selepas dihantar, laporan dikunci.</span><button class="btn pri" id="submit">Hantar laporan ${esc(S.period.label)} kepada CADe-Lead</button>` : `<span class="muted">Tiada tindakan diperlukan.</span>`)}</section></main>`;
+    : (editable && st === 'Belum dihantar' ? `<span class="muted">Semak semua program sebelum menghantar. Bukti masih boleh dikemas kini sehingga tempoh pengisian tamat.</span><button class="btn pri" id="submit">Hantar laporan ${esc(S.period.label)} kepada CADe-Lead</button>` : `<span class="muted">Tiada tindakan diperlukan.</span>`)}</section></main>`;
 }
 
 function vPublic() {
@@ -815,6 +823,12 @@ app.addEventListener('click', e => {
   if (t.dataset.ok) { const c = t.dataset.ok; commit({ a: 'sub', ptj: c, status: 'Disahkan' }, () => { S.sub[c] = { status: 'Disahkan', t: 'Disahkan ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan disahkan'); return; }
   if (t.dataset.ret) { const c = t.dataset.ret; commit({ a: 'sub', ptj: c, status: 'Belum dihantar' }, () => { S.sub[c] = { status: 'Belum dihantar', t: 'Dikembalikan ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan dibuka semula untuk PTJ'); return; }
   if (t.id === 'submit') { const c = me.ptj; commit({ a: 'sub', ptj: c, status: 'Dihantar' }, () => { S.sub[c] = { status: 'Dihantar', t: 'Dihantar ' + new Date().toLocaleString('ms-MY') }; }, 'Laporan dihantar kepada CADe-Lead'); return; }
+  if (t.dataset.flush) { const scope = document.getElementById('fscope').value, conf = document.getElementById('fconf').value.trim();
+    if (conf !== 'KOSONGKAN') { toast('Taip KOSONGKAN untuk mengesahkan'); return; }
+    t.disabled = true; t.textContent = 'Mengosongkan…';
+    uCall({ a: 'flush', ptj: scope, confirm: conf }).then(r => { if (!r) { render(); return; } if (!r.ok) { toast(r.err); return render(); }
+      applyState(r.state); const i = r.info || {}; toast((scope === 'ALL' ? 'Data semua PTJ' : 'Data ' + scope) + ' dikosongkan: ' + i.rows + ' rekod bukti, ' + i.files + ' fail ke Sampah, ' + i.lap + ' rekod laporan' + (i.folders ? ', folder semester dicipta di ' + i.folders + ' PTJ' : '')); render(); });
+    return; }
   if (t.dataset.hask) { ui.hdel = t.dataset.hask; return render(); }
   if (t.dataset.hno) { ui.hdel = null; return render(); }
   if (t.dataset.semsw) { const v = document.getElementById('psem').value; if (v === S.period.label) { toast('Semester ini sedang aktif'); return; } ui.semTo = v; return render(); }
